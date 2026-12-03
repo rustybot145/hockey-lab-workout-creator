@@ -1,5 +1,5 @@
-/* AI Workout Builder: the sales page's fonts, base and colors (/academy/styles.css): lab green on near-black,
-   matching the green app logo in Whop and the course art. */
+/* AI Workout Builder: the sales page's fonts, base and colors (/academy/styles.css): Wyatt's blue on near-black,
+   matching the app logo in Whop and the course art. */
 :root { --accent: var(--lab); --bg: #0b0c0c; --bg-2: #141615; }
 .test {
   --top: max(20px, calc(env(safe-area-inset-top) + 12px)); --bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
@@ -129,7 +129,7 @@ footer { position: relative; z-index: 1; }
 .phases:empty, .phases[hidden] { display: none; }
 .kinds + .phases { margin-top: 10px; }
 .phases button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; cursor: pointer; background: none; color: var(--mute); font: 600 .95rem/1.1 var(--label); letter-spacing: .06em; text-transform: uppercase; }
-.phases [aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.phases [aria-pressed="true"] { background: var(--accent); color: var(--on-lab); }
 .phases button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* each session: when, then every drill with Wyatt's clip */
@@ -152,7 +152,7 @@ footer { position: relative; z-index: 1; }
 .ex.yours span { color: var(--ink); }
 .ex.yours b::after {
   content: "Set to you"; margin-left: 8px; padding: 2px 7px; border-radius: 99px; vertical-align: 2px; white-space: nowrap;
-  font: 600 .66rem/1.4 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--bg); background: var(--accent);
+  font: 600 .66rem/1.4 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--on-lab); background: var(--accent);
 }
 .session .watch { display: block; width: calc(100% - 32px); margin: 6px 16px 16px; min-height: 52px; }
 
@@ -245,7 +245,7 @@ body:has(#result[hidden]) footer { display: none; }
 .typing h2 { margin-bottom: 6px; }
 
 /* ---- Hockey Lab additions ---- */
-#intro .mark { width: 120px; height: auto; margin: 0 auto; animation: fade .6s ease both; }
+#intro .mark { width: 130px; height: auto; margin: 0 auto; animation: fade .6s ease both; }
 .phase-name { margin-top: 12px; font: 400 1.3rem/1.1 var(--display); text-transform: uppercase; color: var(--ink); text-align: center; }
 .session .kind { display: block; margin-bottom: 4px; font: 600 .78rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .session .sub { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--mute); font-size: .92rem; }
