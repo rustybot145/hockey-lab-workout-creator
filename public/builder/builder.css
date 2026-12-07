@@ -1,4 +1,4 @@
-/* AI Workout Builder: the sales page's fonts, base and colors (/academy/styles.css): Wyatt's blue on near-black,
+/* Workout Builder: the sales page's fonts, base and colors (/academy/styles.css): Wyatt's blue on near-black,
    matching the app logo in Whop and the course art. */
 :root { --accent: var(--lab); --bg: #0b0c0c; --bg-2: #141615; }
 .test {

@@ -1,4 +1,4 @@
-// AI Workout Builder page: asks the questions in plan.js one at a time, then draws buildPlan()'s week.
+// Workout Builder page: asks the questions in plan.js one at a time, then draws buildPlan()'s week.
 const STORE = "hl-builder";
 const $ = (s) => document.querySelector(s);
 const screens = { intro: $("#intro"), question: $("#question"), result: $("#result") };
@@ -202,17 +202,17 @@ function calendarLinks() {
     action: "TEMPLATE", text: "Hockey Lab workout",
     dates: `${local(first.startAt)}/${local(first.endAt)}`,
     recur: `RRULE:FREQ=WEEKLY;BYDAY=${evs.map((e) => ICS_DAY[e.p.d]).join(",")};COUNT=${evs.length * plan.weeks}`,
-    details: "Your workout is in the AI Workout Builder in the Puck Control Academy. Stay consistent.",
+    details: "Your workout is in the Workout Builder in the Puck Control Academy. Stay consistent.",
   });
   $("[data-gcal]").href = `https://calendar.google.com/calendar/render?${q}`;
   $("[data-cal-note]").textContent = `Repeats every week for ${plan.weeks} weeks, starting tomorrow.`;
 }
 $("[data-time]").addEventListener("change", calendarLinks);
 $("[data-ics]").addEventListener("click", () => {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hockey Lab//AI Workout Builder//EN", "CALSCALE:GREGORIAN",
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hockey Lab//Workout Builder//EN", "CALSCALE:GREGORIAN",
     ...calendarEvents().flatMap((e) => ["BEGIN:VEVENT", `UID:hl-${e.p.d}-${Date.now()}@hockey-lab-workout-creator.vercel.app`, `DTSTAMP:${stamp(new Date())}Z`,
       `DTSTART:${local(e.startAt)}`, `DTEND:${local(e.endAt)}`, `RRULE:FREQ=WEEKLY;COUNT=${plan.weeks}`,
-      `SUMMARY:${e.title}`, "DESCRIPTION:Your workout is in the AI Workout Builder. Stay consistent.", "END:VEVENT"]),
+      `SUMMARY:${e.title}`, "DESCRIPTION:Your workout is in the Workout Builder. Stay consistent.", "END:VEVENT"]),
     "END:VCALENDAR"];
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" })), download: "hockey-lab-workouts.ics" });
   document.body.append(a); a.click(); a.remove();

@@ -1,4 +1,4 @@
-// AI Workout Builder: the questions, the workouts and the plan logic. Pure: answers in, plan out
+// Workout Builder: the questions, the workouts and the plan logic. Pure: answers in, plan out
 // (builder.js draws it, test.js checks every answer combination). Rule-based on purpose: same answers, same plan.
 //
 // Stickhandling: every drill, amount and cue is read off the burned-in captions of Wyatt's reels (`reel` = the post),
