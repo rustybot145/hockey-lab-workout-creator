@@ -9,70 +9,39 @@
 <link rel="icon" type="image/png" href="/warmup/icon.png">
 <link rel="apple-touch-icon" href="/warmup/icon.png">
 <link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/academy/styles.css">
-<link rel="stylesheet" href="/builder/builder.css">
 <link rel="stylesheet" href="/warmup/warmup.css">
 </head>
 <body>
-
-<div class="glow" aria-hidden="true"></div>
-
-<main class="test wrap">
-
-  <section class="screen" id="intro">
-    <img class="mark" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="130" height="109" alt="Hockey Lab">
-    <div class="hero">
-      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h1><span class="w">Warm-up</span> <em><span class="w">routine</span></em></h1>
+<main>
+  <header>
+    <img class="mark" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="92" height="77" alt="Hockey Lab">
+    <div>
+      <p class="top">Hockey Lab · Bonus</p>
+      <h1>Warm-up <em>routine</em></h1>
     </div>
-    <p class="lead center">Before every workout or game. <b data-count></b> moves, about <b data-mins></b> minutes. Follow along, it tells you when to switch.</p>
-    <button class="cta go" type="button" data-start>Start the warm-up</button>
-    <button class="ghost" type="button" data-list>See all the moves</button>
+  </header>
+
+  <!-- move names and order are Wyatt's (his "Pre workout/game stretch warm up" note, sent by Ben 2026-12-07);
+       the doses and cues are ours, for Wyatt to approve -->
+  <section class="routine">
+    <p class="when">Wyatt's pre-workout / game stretch · before every workout and game · about 8 minutes</p>
+    <ol>
+      <li class="step"><span class="n">1</span><div><b>Lunge with torso twist</b><p class="dose">5 per side</p><ul><li>Step into a lunge and turn your chest toward your front knee.</li></ul></div></li>
+      <li class="step"><span class="n">2</span><div><b>Lateral lunge side to side</b><p class="dose">5 per side</p><ul><li>Wide stance. Sit into one hip, keep the other leg straight, then shift across.</li></ul></div></li>
+      <li class="step"><span class="n">3</span><div><b>Hug knee into lunge</b><p class="dose">5 per leg</p><ul><li>Pull one knee to your chest, then step forward into a lunge.</li></ul></div></li>
+      <li class="step"><span class="n">4</span><div><b>90/90 hip stretch</b><p class="dose">30 sec per side</p><ul><li>Sit with both knees bent at 90 degrees, one in front, one to the side. Chest tall.</li></ul></div></li>
+      <li class="step"><span class="n">5</span><div><b>Overhead arm stretch</b><p class="dose">20 sec per arm</p><ul><li>Reach one arm overhead, bend the elbow and pull it gently with your other hand.</li></ul></div></li>
+      <li class="step"><span class="n">6</span><div><b>Wrist rolls, both wrists</b><p class="dose">10 each way</p><ul><li>Roll both wrists in circles, then change direction.</li></ul></div></li>
+      <li class="step"><span class="n">7</span><div><b>Squat on toes, knees wide</b><p class="dose">10 shifts</p><ul><li>Sit low on your toes, knees wide, and shift your weight side to side.</li></ul></div></li>
+      <li class="step"><span class="n">8</span><div><b>Butterfly groin stretch</b><p class="dose">30 sec</p><ul><li>Sit with the soles of your feet together and let your knees drop out.</li></ul></div></li>
+      <li class="step"><span class="n">9</span><div><b>Arm swings, both directions</b><p class="dose">10 each way</p><ul><li>Big arm circles forward, then backward.</li></ul></div></li>
+      <li class="step"><span class="n">10</span><div><b>Leg swings</b><p class="dose">10 per leg</p><ul><li>Hold a wall. Swing one leg front to back, loose and easy.</li></ul></div></li>
+      <li class="step"><span class="n">11</span><div><b>Squat jumps</b><p class="dose">10</p><ul><li>Squat down, jump up, land soft.</li></ul></div></li>
+    </ol>
+    <p class="note">Do it before every workout and every game. Loose hips and wrists mean quicker hands and better edges.</p>
   </section>
 
-  <!-- follow along: one move at a time on a timer -->
-  <section class="screen" id="go" hidden>
-    <div class="progress" aria-hidden="true"></div>
-    <p class="eyebrow" data-step></p>
-    <h2 data-name></h2>
-    <p class="how" data-cue></p>
-    <div class="clock" data-clock aria-live="polite"><span data-left></span><small data-switch></small></div>
-    <p class="next" data-next></p>
-    <div class="controls">
-      <button class="back" type="button" data-prev>Back</button>
-      <button class="cta" type="button" data-pause>Pause</button>
-      <button class="back" type="button" data-skip>Next</button>
-    </div>
-    <button class="back" type="button" data-stop>Stop</button>
-  </section>
-
-  <section class="screen" id="done" hidden>
-    <div class="hero">
-      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h1><span class="w">You're</span> <em><span class="w">warm</span></em></h1>
-    </div>
-    <p class="lead center">Now go train. Stay consistent.</p>
-    <button class="cta" type="button" data-start>Do it again</button>
-    <button class="ghost" type="button" data-list>See all the moves</button>
-  </section>
-
-  <section class="screen" id="moves" hidden>
-    <p class="brand">Hockey Lab · Pre-workout / game</p>
-    <h1>The <em>moves</em></h1>
-    <div class="session">
-      <header><h4>Warm-up routine</h4><span class="on" data-total></span></header>
-      <ol data-items></ol>
-    </div>
-    <button class="cta" type="button" data-start>Start the warm-up</button>
-    <button class="back" type="button" data-home>Back</button>
-  </section>
-
+  <p class="fine"><a href="/warmup/hockey-lab-warm-up-routine.pdf" download>Download the PDF</a> · Not medical advice. Stop anything that hurts.</p>
 </main>
-
-<footer class="wrap">
-  <p>© 2026 Wyatt Beck · Hockey Lab · Not medical advice. Stop anything that hurts.</p>
-</footer>
-
-<script src="/warmup/warmup.js"></script>
 </body>
 </html>

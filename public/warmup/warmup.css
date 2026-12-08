@@ -1,24 +1,56 @@
-/* Warm-up Routine: the Workout Builder's look (/builder/builder.css) plus the follow-along clock. */
-.center { text-align: center; margin: 0 0 22px; }
-#intro .ghost, #done .ghost { margin-top: 12px; }
-#done { text-align: center; }
-#moves .cta { margin-top: 24px; }
+/* Warm-up Routine: a one-page sheet like Josh's Stretch & Mobility (joshua-heald/landing/public/recovery.css), in Wyatt's blue.
+   The PDF is this page printed (@media print): Chrome --print-to-pdf, see README. */
+@font-face { font-family: "Knewave"; src: url(/academy/fonts/knewave.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/academy/fonts/barlow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/academy/fonts/barlow-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(/academy/fonts/barlow-cond-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --blue: #3478f0; --hi: #5a95f5; --bg: #0b0c0c; --card: #141615; --ink: #eef2ec; --mute: #9ea7a1; --line: rgba(238, 242, 236, .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; touch-action: pan-y; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.45 "Barlow", system-ui, sans-serif; min-height: 100dvh;
+  background-image: radial-gradient(70% 40% at 0% 0%, color-mix(in srgb, var(--blue) 18%, transparent), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 70%); background-attachment: fixed; }
+main { max-width: 560px; margin: 0 auto; padding: max(24px, calc(env(safe-area-inset-top) + 14px)) 16px max(24px, env(safe-area-inset-bottom)); }
 
-/* the clock: a ring that fills in Wyatt's blue as the move runs */
-.clock {
-  --p: 0; position: relative; width: min(62vw, 250px); aspect-ratio: 1; margin: 26px auto 10px; border-radius: 50%;
-  display: grid; place-content: center; text-align: center;
-  background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--line) 0);
+header { display: flex; align-items: center; gap: 14px; }
+.mark { width: 72px; height: auto; flex: none; }
+.top { font: 600 .86rem/1 "Barlow Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--hi); }
+h1 { font: 400 clamp(2.2rem, 10vw, 3.2rem)/1 "Knewave", sans-serif; text-transform: uppercase; margin-top: 8px; color: var(--blue);
+  text-shadow: 0 0 34px color-mix(in srgb, var(--blue) 35%, transparent); }
+h1 em { display: block; font-style: normal; rotate: -3deg; transform-origin: left; font-size: 1.12em; color: var(--ink); }
+
+.when { margin: 22px 0 10px; font: 600 .9rem/1.3 "Barlow Condensed", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--hi); }
+.routine ol { list-style: none; border-radius: 16px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.step { display: grid; grid-template-columns: 28px 1fr; gap: 0 12px; align-items: start; padding: 16px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.n { font: 400 1.5rem/1.1 "Knewave", sans-serif; color: var(--blue); text-align: center; }
+.step b { display: block; font-weight: 600; font-size: 1.08rem; line-height: 1.25; }
+.dose { display: inline-block; margin-top: 6px; padding: 4px 9px; border-radius: 8px; font: 600 .86rem/1.25 "Barlow Condensed", sans-serif;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--hi); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+.step ul { list-style: none; margin-top: 8px; }
+.step ul li { position: relative; padding-left: 14px; color: var(--mute); font-size: .93rem; line-height: 1.4; }
+.step ul li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+.note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border-left: 3px solid var(--blue); background: var(--card); color: var(--mute); font-size: .93rem; }
+.fine { margin-top: 18px; color: var(--mute); font-size: .8rem; }
+.fine a { color: var(--hi); font-weight: 600; }
+
+/* the PDF: one letter page, moves in two columns, no link line */
+@media print {
+  @page { size: letter; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { background: var(--bg); }
+  body { min-height: 11in; background-attachment: scroll; }
+  h1 { text-shadow: none; }
+  main { max-width: none; padding: 40px 48px; }
+  .fine { display: none; }
+  .mark { width: 84px; }
+  h1 { font-size: 2.6rem; }
+  h1 em { display: inline; font-size: 1em; }
+  .when { margin-top: 18px; }
+  .routine ol { display: grid; grid-template-columns: 1fr 1fr; }
+  .step { grid-template-columns: 34px 1fr; padding: 11px 16px; break-inside: avoid; }
+  .step:nth-child(2) { border-top: 0; }
+  .step:nth-child(odd) { border-right: 1px solid var(--line); }
+  .step ul li { font-size: .88rem; line-height: 1.3; }
+  .note { margin-top: 10px; padding: 9px 12px; font-size: .88rem; }
 }
-.clock::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--bg); }
-.clock span, .clock small { position: relative; }
-.clock span { font: 400 clamp(4rem, 22vw, 5.6rem)/1 var(--display); color: var(--ink); }
-.clock small { min-height: 1.2em; margin-top: 4px; font: 600 1rem/1.2 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.paused .clock span { opacity: .45; }
-.next { text-align: center; color: var(--mute); font-size: .98rem; }
-
-.controls { margin-top: auto; padding-top: 18px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
-.controls > * { margin: 0; min-height: 56px; }
-.controls .back { align-self: stretch; border: 1.5px solid var(--line); border-radius: 12px; color: var(--ink); }
-.controls .back:disabled { opacity: .4; cursor: default; }
-#go > [data-stop] { margin-top: 10px; }
