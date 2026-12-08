@@ -8,11 +8,12 @@
   --bg: #0b0c0c;
   --bg-2: #141615;
   --ink: #eef2ec;
-  --mute: #9ea7a1;
+  --mute: #bcae96;    /* subtext: muted beige (was grey #9ea7a1) */
   --line: rgba(238, 242, 236, .12);
   --lab: #3478f0;
   --lab-hi: #5a95f5;
   --lab-dk: #2457b8;
+  --tan: #dcc49a;     /* third color: light sand, used sparingly (labels, struck prices, sign-off) */
   --on-lab: #fff;      /* text on blue: white reads better than black on this blue */
   --display: "Knewave", "Arial Black", sans-serif;
   --body: "Barlow", system-ui, sans-serif;
@@ -51,7 +52,7 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 
 .eyebrow {
   font: 600 .86rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--lab); margin-bottom: 14px;
+  color: var(--tan); margin-bottom: 14px;
 }
 
 /* logo, small, top left */
@@ -107,11 +108,9 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .ledger i::after { content: ""; position: absolute; left: 7.5px; top: 4px; width: 5px; height: 10px; border: solid var(--on-lab); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
 .ledger b { display: block; font-weight: 600; line-height: 1.25; }
 .ledger small { display: block; color: var(--mute); font-size: .9rem; line-height: 1.35; margin-top: 2px; }
-.ledger em { font: 600 .8rem/1 var(--label); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--on-lab); background: var(--lab); padding: 6px 8px; border-radius: 6px; }
-.bonus-h { margin: 26px 0 10px; }
 
 /* hand-drawn strike: on by default, drawn in when the stack scrolls into view (JS adds .armed then .go) */
-.ledger s, .sum s { position: relative; text-decoration: none; font: 600 1.1rem/1 var(--label); letter-spacing: .04em; color: var(--mute); }
+.ledger s, .sum s { position: relative; text-decoration: none; font: 600 1.1rem/1 var(--label); letter-spacing: .04em; color: var(--tan); opacity: .8; }
 .ledger s::after, .sum s::after {
   content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 2.5px; border-radius: 2px; background: var(--lab);
   rotate: -8deg; transform-origin: left; transition: transform .45s var(--ease) var(--d, 0s);
@@ -143,9 +142,9 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .num p, .mods p { color: var(--mute); margin-top: 4px; }
 .note { color: var(--mute); margin-top: 18px; font-size: 1rem; }
 
-.wyatt > p:not(.eyebrow) { color: #d6dcd8; }
+.wyatt > p:not(.eyebrow) { color: #ddd3c3; }
 .wyatt p + p { margin-top: 14px; }
-.wyatt > p.sign { font: 400 1.3rem/1.2 var(--display); text-transform: uppercase; color: var(--lab); margin-top: 22px; }
+.wyatt > p.sign { font: 400 1.3rem/1.2 var(--display); text-transform: uppercase; color: var(--tan); margin-top: 22px; }
 
 .faq { border-top: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }

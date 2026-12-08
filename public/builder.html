@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0b0c0c">
 <meta name="robots" content="noindex">
 <title>Workout Builder · Hockey Lab</title>
+<link rel="icon" type="image/png" href="/builder/icon.png">
+<link rel="apple-touch-icon" href="/builder/icon.png">
 <link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/academy/styles.css">
 <link rel="stylesheet" href="/builder/builder.css">
@@ -23,7 +25,7 @@
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <h1><span class="w">Build</span> <span class="w">your</span> <em><span class="w">hockey</span> <span class="w">workout</span></em></h1>
     </div>
-    <button class="cta go" type="button" data-start>Build my plan</button>
+    <button class="cta go" type="button" data-start>Build my workout</button>
   </section>
 
   <!-- one question at a time -->
@@ -33,50 +35,21 @@
     <h2 data-title></h2>
     <p class="how" data-how hidden></p>
 
-    <div class="meter" data-type="number">
-      <label class="ask" for="answer" data-ask></label>
-      <div class="field">
-        <input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="0" data-value>
-        <span data-unit></span>
-      </div>
-    </div>
-
-    <div class="choices" data-type="choice" role="group"></div>
+    <div class="choices" role="group"></div>
 
     <div class="actions">
-      <button class="cta save" type="button" data-next>Next</button>
-      <button class="ghost" type="button" data-skip>Skip</button>
       <button class="back" type="button" data-back>Back</button>
     </div>
   </section>
 
-  <!-- the plan -->
+  <!-- the workout -->
   <section class="screen" id="result" hidden>
-    <p class="brand">Your Hockey Lab plan</p>
-    <h1>Your <em>week</em></h1>
+    <p class="brand">Your Hockey Lab workout</p>
+    <h1>Your <em>workout</em></h1>
     <p class="lead" data-summary></p>
-    <div class="phases kinds" data-kinds role="group" aria-label="Which workout"></div>
-    <div class="phases" data-phases role="group" aria-label="Which weeks"></div>
-    <p class="phase-name" data-phase-name></p>
-    <div data-sessions></div>
-    <p class="rest" data-rest></p>
-
-    <div class="part" data-score-block>
-      <h3>Your number</h3>
-      <p class="lead" data-score></p>
-    </div>
-
-    <div class="part cal">
-      <h3>Put it in your calendar</h3>
-      <label class="ask" for="time">What time do you train?</label>
-      <input id="time" type="time" value="17:00" data-time>
-      <button class="cta" type="button" data-ics>Add to my calendar</button>
-      <a class="ghost" data-gcal target="_blank" rel="noopener">Use Google Calendar</a>
-      <p class="hint" data-cal-note></p>
-    </div>
-
-    <button class="ghost" type="button" data-rebuild>Rebuild my plan</button>
-    <button class="back" type="button" data-clear>Clear my saved answers</button>
+    <div data-workout></div>
+    <p class="rest">Do it every day. Stay consistent. When it feels easy, move up a level.</p>
+    <button class="ghost" type="button" data-rebuild>Change my answers</button>
   </section>
 
 </main>

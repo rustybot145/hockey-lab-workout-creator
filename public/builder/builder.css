@@ -7,7 +7,7 @@
   padding: var(--top) 0 var(--bottom);
 }
 .screen { display: flex; flex-direction: column; flex: 1; }
-.screen[hidden], .part[hidden] { display: none; }
+.screen[hidden] { display: none; }
 
 /* soft light in the module's color behind the card */
 .glow {
@@ -35,7 +35,7 @@ button.cta { border: 0; cursor: pointer; }
   transition: border-color .2s, background .2s;
 }
 .ghost:hover { border-color: var(--accent); background: var(--bg-2); }
-.cta:focus-visible, .ghost:focus-visible, .back:focus-visible, .meter button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cta:focus-visible, .ghost:focus-visible, .back:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .back {
   align-self: center; min-height: 44px; margin-top: 8px; padding: 10px 20px; background: none; border: 0; cursor: pointer;
   color: var(--mute); font: 600 .86rem/1 var(--label); letter-spacing: .12em; text-transform: uppercase;
@@ -57,42 +57,19 @@ button.cta { border: 0; cursor: pointer; }
 .enter > :nth-child(4), .enter > :nth-child(5) { animation-delay: .08s; }
 .enter > :nth-child(n+6) { animation-delay: .12s; }
 
-/* the answer: a question and a box they type the number into */
 /* inside the Whop app: vertical scrolling only. No sideways swipe, no pinch or double-tap zoom, no rubber-band
    bounce or scroll spilling into Whop's page around the embed */
 html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; }
 html { touch-action: pan-y; }
-.meter { margin-top: 18px; padding: 18px 16px 16px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); }
-.ask { display: block; font: 600 1.12rem/1.3 var(--body); margin-bottom: 12px; }
-.field {
-  display: flex; align-items: baseline; gap: 10px; padding: 6px 18px; border-radius: 12px;
-  background: var(--bg); border: 2px solid var(--line); transition: border-color .2s;
-}
-.field:focus-within { border-color: var(--accent); }
-.field input {
-  flex: 1; min-width: 0; background: none; border: 0; padding: 0; color: var(--ink);
-  font: 400 clamp(2.8rem, 14vw, 3.8rem)/1.1 var(--display); caret-color: var(--accent);
-}
-.field input:focus { outline: none; }
-.field input::placeholder { color: var(--line); }
-.field span { font: 600 1rem/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-/* tried to save with nothing typed */
-.nudge .field { border-color: var(--accent); animation: nudge .35s; }
-@keyframes nudge { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
-.actions { margin-top: auto; padding-top: 16px; scroll-margin-bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.actions .save { grid-column: 1 / -1; }
-.actions .ghost, .actions .back { margin: 0; min-height: 52px; }
-.actions .back { order: 1; align-self: stretch; border: 1.5px solid var(--line); border-radius: 12px; }
-.actions .ghost { order: 2; }
-.actions:has([data-skip][hidden]) .back, .actions:has([data-next][hidden]) .back:only-of-type { grid-column: 1 / -1; }
-
+.actions { margin-top: auto; padding-top: 16px; display: grid; }
+.actions .back { margin: 0; min-height: 52px; align-self: stretch; border: 1.5px solid var(--line); border-radius: 12px; }
 
 .note { margin: 30px 0 0; padding: 16px 18px; background: var(--bg-2); border-radius: 12px; color: var(--mute); }
 #result .cta { margin-top: 24px; }
 footer { position: relative; z-index: 1; }
 
 /* ---- Workout Builder ---- */
-.how[hidden], .meter[hidden], .choices[hidden], [data-next][hidden], [data-skip][hidden] { display: none; }
+.how[hidden] { display: none; }
 .how { margin-bottom: 4px; }
 
 /* pick one / pick any */
@@ -109,7 +86,7 @@ footer { position: relative; z-index: 1; }
 .choice[aria-pressed="true"] b::after { content: " ✓"; color: var(--accent); }
 .choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.rest, .hint { color: var(--mute); font-size: .95rem; margin-top: 6px; }
+.rest { color: var(--mute); font-size: .95rem; margin-top: 6px; }
 
 .progress i { --c: var(--accent); }
 
@@ -121,16 +98,6 @@ footer { position: relative; z-index: 1; }
 #result h1 { font-size: clamp(1.8rem, 7.6vw, 2.6rem); }
 #result .lead { margin-top: 12px; }
 #result .lead b { color: var(--ink); }
-.part { margin-top: 30px; }
-
-
-/* at home / gym switch, then weeks 1-2 / 3-4 / 5-6 */
-.phases { display: flex; gap: 6px; margin-top: 22px; padding: 4px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
-.phases:empty, .phases[hidden] { display: none; }
-.kinds + .phases { margin-top: 10px; }
-.phases button { flex: 1; min-height: 44px; border: 0; border-radius: 9px; cursor: pointer; background: none; color: var(--mute); font: 600 .95rem/1.1 var(--label); letter-spacing: .06em; text-transform: uppercase; }
-.phases [aria-pressed="true"] { background: var(--accent); color: var(--on-lab); }
-.phases button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* each session: when, then every drill with Wyatt's clip */
 .session { margin-top: 16px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
@@ -149,21 +116,8 @@ footer { position: relative; z-index: 1; }
 .demo:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .ex b { display: block; font-weight: 600; line-height: 1.3; }
 .ex span { display: block; color: var(--mute); font-size: .95rem; line-height: 1.4; margin-top: 2px; }
-.ex.yours span { color: var(--ink); }
-.ex.yours b::after {
-  content: "Set to you"; margin-left: 8px; padding: 2px 7px; border-radius: 99px; vertical-align: 2px; white-space: nowrap;
-  font: 600 .66rem/1.4 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--on-lab); background: var(--accent);
-}
 .session .watch { display: block; width: calc(100% - 32px); margin: 6px 16px 16px; min-height: 52px; }
 
-/* calendar */
-.cal input[type="time"] {
-  display: block; width: 100%; min-height: 60px; padding: 0 18px; border-radius: 12px; background: var(--bg); color: var(--ink);
-  border: 2px solid var(--line); font: 400 2rem/1 var(--display); color-scheme: dark;
-}
-.cal input[type="time"]:focus { outline: none; border-color: var(--accent); }
-.cal .cta { margin-top: 14px; }
-.cal .ghost { display: grid; place-items: center; text-decoration: none; }
 #result > .ghost { margin-top: 24px; }
 
 /* Wyatt doing it */
@@ -185,7 +139,6 @@ footer { position: relative; z-index: 1; }
 .player .x:focus-visible, .player .nav > :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .player .nav .cta { box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 60%, #000); border: 0; cursor: pointer; }
 .player [data-prev]:disabled { opacity: .4; cursor: default; }
-
 
 /* ---- intro: fills the screen, the title builds itself in ---- */
 #intro { text-align: center; }
@@ -227,34 +180,13 @@ body:has(#result[hidden]) footer { display: none; }
   .hero h1 em::after { animation: none; transform: none; }
 }
 
-/* focus: two per row; days and minutes: one row of numbers */
-.choices[data-layout="two"] { grid-template-columns: 1fr 1fr; }
-.choices[data-layout="nums"] { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+/* minutes: one row of numbers */
 .choices[data-layout="three"] { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.choices[data-layout="nums"] .choice, .choices[data-layout="three"] .choice { justify-items: center; text-align: center; padding: 10px 0; min-height: 84px; }
-.choices[data-layout="nums"] .choice b, .choices[data-layout="three"] .choice b { font: 400 2rem/1 var(--display); }
-.choices[data-layout="nums"] .choice[aria-pressed="true"] b::after, .choices[data-layout="three"] .choice[aria-pressed="true"] b::after { content: none; }
-.choices[data-layout="two"] .choice { min-height: 58px; padding: 10px 14px; }
-
-/* typing steps: the keyboard covers the bottom of the screen, so Next sits right under the answer */
-.typing .actions { margin-top: 0; padding-top: 14px; }
-.typing .how { margin-top: 6px; padding: 8px 12px; font-size: .95rem; }
-.typing .meter { margin-top: 12px; padding: 14px 14px 12px; }
-.typing .ask { margin-bottom: 8px; font-size: 1.05rem; }
-.typing .progress { margin-bottom: 14px; }
-.typing h2 { margin-bottom: 6px; }
+.choices[data-layout="three"] .choice { justify-items: center; text-align: center; padding: 10px 0; min-height: 84px; }
+.choices[data-layout="three"] .choice b { font: 400 2rem/1 var(--display); }
+.choices[data-layout="three"] .choice[aria-pressed="true"] b::after { content: none; }
 
 /* ---- Hockey Lab additions ---- */
 #intro .mark { width: 130px; height: auto; margin: 0 auto; animation: fade .6s ease both; }
-.phase-name { margin-top: 12px; font: 400 1.3rem/1.1 var(--display); text-transform: uppercase; color: var(--ink); text-align: center; }
-.session .kind { display: block; margin-bottom: 4px; font: 600 .78rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.session .sub { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--mute); font-size: .92rem; }
-.session .src { display: block; padding: 10px 16px 2px; color: var(--accent); font: 600 .86rem/1.2 var(--label); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-.session .src:hover { text-decoration: underline; }
-.ex.warm .n { color: var(--mute); }
-/* gym cards: plain rows, no clips, a cooler header so the two kinds read apart */
-.session.gym header { background: rgba(238, 242, 236, .05); }
-.session.gym h4 { color: var(--ink); }
-.session.gym .ex { grid-template-columns: 26px 1fr; }
-.session.gym ol + .sub { padding-bottom: 16px; }
+.session .sub { padding: 12px 16px 4px; border-top: 1px solid var(--line); color: var(--mute); font-size: .92rem; }
 footer p { font: 600 .74rem/1.5 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); text-align: center; padding: 20px 0 30px; }
