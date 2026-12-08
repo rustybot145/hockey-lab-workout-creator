@@ -45,10 +45,12 @@
   <!-- the workout -->
   <section class="screen" id="result" hidden>
     <p class="brand">Your Hockey Lab workout</p>
-    <h1 id="r-title" tabindex="-1">Your <em>workout</em></h1>
+    <div class="progress" data-weeks aria-hidden="true"></div>
+    <h1 id="r-title" tabindex="-1">Week <em data-week></em></h1>
     <p class="lead" data-summary></p>
     <div data-workout></div>
-    <p class="rest">Do it every day. Stay consistent. When it feels easy, move up a level.</p>
+    <p class="rest" data-rest></p>
+    <button class="cta next" type="button" data-next></button>
     <button class="ghost" type="button" data-rebuild>Change my answers</button>
   </section>
 

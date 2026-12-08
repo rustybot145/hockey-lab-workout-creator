@@ -1,4 +1,5 @@
-// Workout Builder page: asks the 2 questions in plan.js one at a time, then draws buildPlan()'s workout.
+// Workout Builder page: asks the 2 questions in plan.js one at a time, then draws this week's workout from buildPlan().
+// A.week = weeks finished; "Done with week N" moves them on (and up a level after every 4th week).
 const STORE = "hl-builder-2";
 const $ = (s) => document.querySelector(s);
 const screens = { intro: $("#intro"), question: $("#question"), result: $("#result") };
@@ -39,8 +40,15 @@ function ask() {
 // ---- the workout ----
 function build(fresh) {
   if (fresh) { try { localStorage.setItem(STORE, JSON.stringify(A)); } catch {} }
-  const p = buildPlan(A), level = QUESTIONS[0].options.find((o) => o.v === p.level).l;
-  $("[data-summary]").textContent = `${level} · ${p.minutes} minutes a day`;
+  const p = buildPlan(A), name = (v) => QUESTIONS[0].options.find((o) => o.v === v).l;
+  $("[data-week]").textContent = p.week;
+  $("[data-weeks]").replaceChildren(...Array.from({ length: p.weeks }, (_, i) => { const seg = el("i"); seg.style.setProperty("--p", i < p.week ? 1 : 0); return seg; }));
+  $("[data-summary]").textContent = `${name(p.level)} · Week ${p.week} of ${p.weeks} · ${p.minutes} minutes a day`;
+  $("[data-rest]").textContent = p.last ? "Last week of the program. Keep it up after, or change your answers to start over."
+    : p.next ? `Do it every day this week. After this week you move up to ${name(p.next)}.` : "Do it every day this week. Stay consistent.";
+  const next = $("[data-next]");
+  next.hidden = p.last;
+  next.textContent = `I finished week ${p.week}`;
 
   const box = el("div", "session"), head = el("header"), ol = el("ol");
   const h = el("h4", "", p.title);
@@ -98,9 +106,10 @@ player.addEventListener("close", () => { video.pause(); video.removeAttribute("s
 player.addEventListener("click", (e) => { if (e.target === player) player.close(); });  // tap outside
 
 // ---- wiring ----
-$("[data-start]").addEventListener("click", () => { A = {}; at = 0; ask(); });
+$("[data-start]").addEventListener("click", () => { A = { week: 0 }; at = 0; ask(); });
 $("[data-back]").addEventListener("click", () => { if (at === 0) show("intro"); else { at--; ask(); } });
-$("[data-rebuild]").addEventListener("click", () => { at = 0; ask(); });
+$("[data-rebuild]").addEventListener("click", () => { A.week = 0; at = 0; ask(); });
+$("[data-next]").addEventListener("click", () => { A.week = (A.week || 0) + 1; build(true); scrollTo(0, 0); });
 
 // came back later: show their workout
 try { const saved = JSON.parse(localStorage.getItem(STORE)); if (WORKOUTS[saved?.level] && saved.minutes) { A = saved; build(false); } } catch {}
