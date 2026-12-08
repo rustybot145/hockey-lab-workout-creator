@@ -1,0 +1,24 @@
+/* Warm-up Routine: the Workout Builder's look (/builder/builder.css) plus the follow-along clock. */
+.center { text-align: center; margin: 0 0 22px; }
+#intro .ghost, #done .ghost { margin-top: 12px; }
+#done { text-align: center; }
+#moves .cta { margin-top: 24px; }
+
+/* the clock: a ring that fills in Wyatt's blue as the move runs */
+.clock {
+  --p: 0; position: relative; width: min(62vw, 250px); aspect-ratio: 1; margin: 26px auto 10px; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--line) 0);
+}
+.clock::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--bg); }
+.clock span, .clock small { position: relative; }
+.clock span { font: 400 clamp(4rem, 22vw, 5.6rem)/1 var(--display); color: var(--ink); }
+.clock small { min-height: 1.2em; margin-top: 4px; font: 600 1rem/1.2 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.paused .clock span { opacity: .45; }
+.next { text-align: center; color: var(--mute); font-size: .98rem; }
+
+.controls { margin-top: auto; padding-top: 18px; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.controls > * { margin: 0; min-height: 56px; }
+.controls .back { align-self: stretch; border: 1.5px solid var(--line); border-radius: 12px; color: var(--ink); }
+.controls .back:disabled { opacity: .4; cursor: default; }
+#go > [data-stop] { margin-top: 10px; }

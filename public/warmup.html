@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0c">
+<meta name="robots" content="noindex">
+<title>Warm-up Routine · Hockey Lab</title>
+<link rel="icon" type="image/png" href="/warmup/icon.png">
+<link rel="apple-touch-icon" href="/warmup/icon.png">
+<link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/academy/styles.css">
+<link rel="stylesheet" href="/builder/builder.css">
+<link rel="stylesheet" href="/warmup/warmup.css">
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<main class="test wrap">
+
+  <section class="screen" id="intro">
+    <img class="mark" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="130" height="109" alt="Hockey Lab">
+    <div class="hero">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1><span class="w">Warm-up</span> <em><span class="w">routine</span></em></h1>
+    </div>
+    <p class="lead center">Before every workout or game. <b data-count></b> moves, about <b data-mins></b> minutes. Follow along, it tells you when to switch.</p>
+    <button class="cta go" type="button" data-start>Start the warm-up</button>
+    <button class="ghost" type="button" data-list>See all the moves</button>
+  </section>
+
+  <!-- follow along: one move at a time on a timer -->
+  <section class="screen" id="go" hidden>
+    <div class="progress" aria-hidden="true"></div>
+    <p class="eyebrow" data-step></p>
+    <h2 data-name></h2>
+    <p class="how" data-cue></p>
+    <div class="clock" data-clock aria-live="polite"><span data-left></span><small data-switch></small></div>
+    <p class="next" data-next></p>
+    <div class="controls">
+      <button class="back" type="button" data-prev>Back</button>
+      <button class="cta" type="button" data-pause>Pause</button>
+      <button class="back" type="button" data-skip>Next</button>
+    </div>
+    <button class="back" type="button" data-stop>Stop</button>
+  </section>
+
+  <section class="screen" id="done" hidden>
+    <div class="hero">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1><span class="w">You're</span> <em><span class="w">warm</span></em></h1>
+    </div>
+    <p class="lead center">Now go train. Stay consistent.</p>
+    <button class="cta" type="button" data-start>Do it again</button>
+    <button class="ghost" type="button" data-list>See all the moves</button>
+  </section>
+
+  <section class="screen" id="moves" hidden>
+    <p class="brand">Hockey Lab · Pre-workout / game</p>
+    <h1>The <em>moves</em></h1>
+    <div class="session">
+      <header><h4>Warm-up routine</h4><span class="on" data-total></span></header>
+      <ol data-items></ol>
+    </div>
+    <button class="cta" type="button" data-start>Start the warm-up</button>
+    <button class="back" type="button" data-home>Back</button>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Wyatt Beck · Hockey Lab · Not medical advice. Stop anything that hurts.</p>
+</footer>
+
+<script src="/warmup/warmup.js"></script>
+</body>
+</html>
