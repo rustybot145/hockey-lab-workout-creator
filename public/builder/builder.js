@@ -31,6 +31,7 @@ function ask() {
     return b;
   }));
   show("question");
+  $("#q-title").focus({ preventScroll: true }); // keyboard + screen reader users land on the new question
   const card = screens.question;
   card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
 }
@@ -42,7 +43,10 @@ function build(fresh) {
   $("[data-summary]").textContent = `${level} · ${p.minutes} minutes a day`;
 
   const box = el("div", "session"), head = el("header"), ol = el("ol");
-  head.append(el("h4", "", p.title), el("span", "on", `${p.drills.length} drills · ${p.minutes} min`));
+  const h = el("h4", "", p.title);
+  h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); // h4 look, correct outline (h1 → h2)
+  ol.setAttribute("role", "list"); // keeps list semantics in Safari with list-style: none
+  head.append(h, el("span", "on", `${p.drills.length} drills · ${p.minutes} min`));
   ol.append(...p.drills.map((it, k) => {
     const li = el("li", "ex"), txt = el("span"), b = el("button", "demo", "Watch");
     txt.append(el("b", "", it.name), el("span", "", [it.rx, it.cue].filter(Boolean).join(". ")));
@@ -54,14 +58,22 @@ function build(fresh) {
   }));
   const watch = el("button", "cta watch", "▶  Watch the workout");
   watch.type = "button";
+  watch.setAttribute("aria-label", "Watch the workout");
   watch.addEventListener("click", () => play(p.drills, 0));
   box.append(head, ol, el("p", "sub", `You need ${p.gear}.`), watch);
   $("[data-workout]").replaceChildren(box);
   show("result");
+  if (fresh) $("#r-title").focus({ preventScroll: true });
 }
 
 // ---- Wyatt doing it ----
 const player = $("[data-player]"), video = $("[data-video]");
+// looping video: tap/click/Enter/Space pauses it (WCAG 2.2.2); reduced-motion users start paused on the poster
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (still) video.removeAttribute("autoplay");
+const toggle = () => (video.paused ? video.play().catch(() => {}) : video.pause());
+video.addEventListener("click", toggle);
+video.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
 let queue = [], qi = 0;
 function play(items, k) {
   queue = items; qi = k;
@@ -72,7 +84,7 @@ function clip() {
   const it = queue[qi];
   video.src = `/builder/clips/${it.clip}.mp4`;
   video.poster = `/builder/clips/${it.clip}.jpg`;
-  video.play().catch(() => {});
+  if (!still) video.play().catch(() => {});
   $("[data-count]").textContent = `${qi + 1} of ${queue.length}`;
   $("[data-pname]").textContent = it.name;
   $("[data-prx]").textContent = [it.rx, it.cue].filter(Boolean).join(". ");

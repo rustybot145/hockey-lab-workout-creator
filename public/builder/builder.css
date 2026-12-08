@@ -57,10 +57,10 @@ button.cta { border: 0; cursor: pointer; }
 .enter > :nth-child(4), .enter > :nth-child(5) { animation-delay: .08s; }
 .enter > :nth-child(n+6) { animation-delay: .12s; }
 
-/* inside the Whop app: vertical scrolling only. No sideways swipe, no pinch or double-tap zoom, no rubber-band
+/* inside the Whop app: vertical scrolling only. No sideways swipe or double-tap zoom (pinch zoom stays on for accessibility), no rubber-band
    bounce or scroll spilling into Whop's page around the embed */
 html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior: none; }
-html { touch-action: pan-y; }
+html { touch-action: pan-y pinch-zoom; } /* pinch zoom stays on (WCAG 1.4.4) */
 .actions { margin-top: auto; padding-top: 16px; display: grid; }
 .actions .back { margin: 0; min-height: 52px; align-self: stretch; border: 1.5px solid var(--line); border-radius: 12px; }
 

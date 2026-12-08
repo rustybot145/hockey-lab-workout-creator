@@ -37,6 +37,10 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 ::selection { background: var(--lab); color: var(--on-lab); }
 :focus-visible { outline: 2px solid var(--lab); outline-offset: 3px; border-radius: 4px; }
+/* screen-reader-only text (accessibility; nothing visible) */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* headings that get focus from script don't need a ring */
+[tabindex="-1"]:focus { outline: none; }
 .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
 
 h1, h2 {

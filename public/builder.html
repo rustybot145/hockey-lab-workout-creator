@@ -32,10 +32,10 @@
   <section class="screen" id="question" hidden>
     <div class="progress" aria-hidden="true"></div>
     <p class="eyebrow" data-step></p>
-    <h2 data-title></h2>
+    <h2 data-title id="q-title" tabindex="-1"></h2>
     <p class="how" data-how hidden></p>
 
-    <div class="choices" role="group"></div>
+    <div class="choices" role="group" aria-labelledby="q-title"></div>
 
     <div class="actions">
       <button class="back" type="button" data-back>Back</button>
@@ -45,7 +45,7 @@
   <!-- the workout -->
   <section class="screen" id="result" hidden>
     <p class="brand">Your Hockey Lab workout</p>
-    <h1>Your <em>workout</em></h1>
+    <h1 id="r-title" tabindex="-1">Your <em>workout</em></h1>
     <p class="lead" data-summary></p>
     <div data-workout></div>
     <p class="rest">Do it every day. Stay consistent. When it feels easy, move up a level.</p>
@@ -57,7 +57,7 @@
 <!-- Wyatt doing the drill -->
 <dialog class="player" data-player aria-label="Drill video">
   <button class="x" type="button" data-close aria-label="Close">×</button>
-  <video muted loop playsinline autoplay data-video></video>
+  <video muted loop playsinline autoplay data-video tabindex="0" aria-label="Drill video. Press to pause or play."></video>
   <p class="count" data-count></p>
   <h3 data-pname></h3>
   <p data-prx></p>
