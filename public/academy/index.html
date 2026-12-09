@@ -61,6 +61,39 @@
     <p class="math"><span>That's just <strong>$12 a module</strong></span><span>You save <strong>$52</strong></span><span>Less than <strong>one private lesson</strong></span></p>
   </section>
 
+  <!-- Real messages, the actual screenshots (testimonials-src, cropped, avatars removed): about Wyatt's videos and training, not Academy purchases. Wording untouched, typos included.
+       v6: a floating cluster of the 5 screenshots; each card is a button that opens it large in a lightbox (app.js). -->
+  <section class="block dms" aria-labelledby="dms-h">
+    <div class="wrap dm-head">
+      <p class="eyebrow">Straight from his inbox</p>
+      <h2 id="dms-h">What people have said <em>about Wyatt</em></h2>
+      <p class="dms-sub">Messages players and parents sent Wyatt about his videos and training. Tap one to read it full size.</p>
+    </div>
+    <div class="dm-cluster">
+      <ul class="dm-pile" role="list">
+        <li class="dm-item dm-1"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm1.webp" width="760" height="276" decoding="async" alt="Open screenshot 1 of 5: Instagram message to Wyatt, &ldquo;My boy did make AAA. Thanks to the routine i put together based on youe videos.&rdquo;"></button></span></li>
+        <li class="dm-item dm-2"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm2.webp" width="760" height="588" loading="lazy" decoding="async" alt="Open screenshot 2 of 5: Instagram message to Wyatt, &ldquo;Hey Wyatt, I wanted to start by saying I really love what you&rsquo;ve been putting out for the hockey community&hellip;&rdquo;"></button></span></li>
+        <li class="dm-item dm-3"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm3.webp" width="760" height="553" loading="lazy" decoding="async" alt="Open screenshot 3 of 5: Instagram message to Wyatt, &ldquo;I really appreciate it bro. That means a lot coming from you&hellip;&rdquo;"></button></span></li>
+        <li class="dm-item dm-4"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm4.webp" width="760" height="436" loading="lazy" decoding="async" alt="Open screenshot 4 of 5: Instagram message to Wyatt, &ldquo;Hey Wyatt, I have seen a ton of your reels and I get a lot of inspiration from them&hellip;&rdquo;"></button></span></li>
+        <li class="dm-item dm-5"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm5.webp" width="760" height="441" loading="lazy" decoding="async" alt="Open screenshot 5 of 5: Instagram messages to Wyatt, &ldquo;I did your most recent videos routine today it&rsquo;s awesome&rdquo; and &ldquo;I might post about it&rdquo;."></button></span></li>
+      </ul>
+    </div>
+    <div class="wrap"><p class="dm-note">Real screenshots from Wyatt&rsquo;s Instagram inbox. Names removed.</p></div>
+
+    <!-- lightbox: app.js fills the image, runs the grow-from-card animation and handles keys -->
+    <dialog class="dm-lb" aria-label="Message screenshot, full size">
+      <div class="dm-lb-stage">
+        <img class="dm-lb-img" alt="" decoding="async">
+      </div>
+      <div class="dm-lb-bar">
+        <button class="dm-lb-btn dm-lb-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="dm-lb-count" aria-live="polite"></p>
+        <button class="dm-lb-btn dm-lb-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <button class="dm-lb-btn dm-lb-close" type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </dialog>
+  </section>
+
   <!-- 4. Everything else -->
   <section class="block wrap">
     <h2>Sound familiar?</h2>

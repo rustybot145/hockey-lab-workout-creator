@@ -150,6 +150,112 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .wyatt p + p { margin-top: 14px; }
 .wyatt > p.sign { font: 400 1.3rem/1.2 var(--display); text-transform: uppercase; color: var(--tan); margin-top: 22px; }
 
+/* real DM screenshots, v6: a loose cluster of 5 phone screenshots, bunched and overlapping like messages dropped on a table.
+   Each one floats on its own timing; hover/focus lifts it; clicking opens it large in the lightbox.
+   Layers: .dm-item = placement + tilt, .dm-float = idle bob, .dm-card = button, hover/press lift. */
+.dms h2 { margin-bottom: 10px; }
+.dms-sub { color: var(--mute); font-size: 1rem; max-width: 56ch; }
+/* the stage keeps the page's 20px side gutter on phones (rotated corners stay on screen) and widens to 900px on desktop */
+.dm-cluster { container-type: inline-size; width: min(900px, 100% - 40px); margin: 14px auto 0; }
+/* --u = 1% of the stage width, so every card position/size scales with the stage and keeps its proportions */
+.dm-pile { --u: 1cqw; position: relative; list-style: none; height: calc(var(--u) * var(--h)); }
+.dm-item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); rotate: var(--r); z-index: var(--z); }
+.dm-float { display: block; }
+.dm-card {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px;
+  transition: transform .45s var(--ease), filter .45s var(--ease);
+}
+.dm-card img {
+  width: 100%; height: auto; background: #fff; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 2px 4px rgba(0, 0, 0, .5), 0 22px 44px -16px rgba(0, 0, 0, .9), 0 50px 90px -40px rgba(0, 0, 0, .95);
+}
+.dm-card:focus-visible { outline: 3px solid var(--lab-hi); outline-offset: 4px; }
+
+/* phone: a dropped pile. Each card lands a little lower, on alternating sides, over the bottom of the one before,
+   so every card keeps its opening lines in view and a full-width strip to tap */
+/* (each --y is set so the card above is cut in the gap between two text lines, measured from the images) */
+/* (each --y is set so the card above is cut in the gap between two text lines, measured from the images; side shifts
+   stay ~5% so the strip a lower card leaves uncovered is the bubble's padding, not half-words) */
+.dm-pile { --h: 125; --amp: .45; } /* --amp: phones float less, so the cut lines barely shift */
+.dm-1 { --x: 6;  --y: 0;    --w: 82; --r: -1.5deg; --z: 1; }
+.dm-2 { --x: 11; --y: 22.9; --w: 82; --r: .75deg;  --z: 2; }
+.dm-3 { --x: 6;  --y: 39.1; --w: 82; --r: -.5deg;  --z: 3; }
+.dm-4 { --x: 10; --y: 55.9; --w: 82; --r: 1deg;    --z: 4; }
+.dm-5 { --x: 8;  --y: 77.3; --w: 80; --r: -1deg;   --z: 5; }
+
+/* desktop: one bunch around the long message in the middle; the lower two tuck up under the top three.
+   Overlaps land on blank parts of each screenshot (dm4's empty top right, dm1's heart row, dm5's top padding) */
+@media (min-width: 760px) {
+  .dm-pile { --h: 52; --amp: 1; }
+  .dm-1 { --x: 0;  --y: 7;  --w: 36; --r: -5deg;   --z: 1; }
+  .dm-2 { --x: 33; --y: 0;  --w: 34; --r: -1.5deg; --z: 4; }
+  .dm-3 { --x: 66; --y: 4;  --w: 33; --r: 4.5deg;  --z: 2; }
+  .dm-4 { --x: 13; --y: 19; --w: 36; --r: 3deg;    --z: 2; }
+  .dm-5 { --x: 47; --y: 27; --w: 38; --r: -3deg;   --z: 3; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dm-card:hover { transform: translateY(-8px) scale(1.035); }
+  .dm-item:hover { z-index: 9; }
+}
+.dm-card:active { transform: scale(.985); }
+
+/* idle float: small drift up/down with a hint of sway, each card on its own clock */
+@media (prefers-reduced-motion: no-preference) {
+  .dm-float { animation: dm-bob var(--dur, 7s) ease-in-out var(--delay, 0s) infinite alternate; }
+  .dm-1 .dm-float { --dur: 6.4s; --delay: -1.2s; --bob: -9px; --sway: .8deg; }
+  .dm-2 .dm-float { --dur: 7.6s; --delay: -3.5s; --bob: -11px; --sway: -.6deg; }
+  .dm-3 .dm-float { --dur: 6.9s; --delay: -2.1s; --bob: -8px; --sway: -.9deg; }
+  .dm-4 .dm-float { --dur: 8.2s; --delay: -5s;   --bob: -10px; --sway: .7deg; }
+  .dm-5 .dm-float { --dur: 7.1s; --delay: -.4s;  --bob: -9px; --sway: .5deg; }
+}
+@keyframes dm-bob { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(calc(var(--bob) * var(--amp, 1))) rotate(calc(var(--sway) * var(--amp, 1))); } }
+
+.dm-note { color: var(--mute); font-size: .92rem; line-height: 1.4; margin-top: 10px; }
+
+/* lightbox: <dialog> in the top layer, so it sits above everything incl. the sticky buy bar */
+.dm-lb {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--ink); overflow: hidden;
+}
+.dm-lb::backdrop { background: rgba(6, 7, 7, .8); backdrop-filter: blur(16px) saturate(.8); -webkit-backdrop-filter: blur(16px) saturate(.8); }
+.dm-lb[open] { display: grid; grid-template-rows: 1fr auto; }
+.dm-lb-stage { display: grid; place-items: center; min-height: 0; padding: 72px 8px 4px; }
+/* phones: the full screen width minus 8px a side (the arrows sit in the bar below); never wider than the 760px source */
+.dm-lb-img {
+  width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 160px);
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 80px -20px rgba(0, 0, 0, .9);
+}
+@media (min-width: 760px) {
+  .dm-lb-stage { padding: 40px 104px 8px; }
+  .dm-lb-img { border-radius: 14px; max-height: calc(100dvh - 130px); }
+}
+.dm-lb-bar { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 12px 16px max(20px, env(safe-area-inset-bottom)); }
+.dm-lb-count { min-width: 5ch; text-align: center; font: 600 1rem/1 var(--label); letter-spacing: .08em; color: var(--ink); }
+.dm-lb-btn {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(238, 242, 236, .18); background: rgba(20, 22, 21, .85); color: var(--ink);
+  transition: background .2s, border-color .2s, transform .3s var(--ease);
+}
+.dm-lb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dm-lb-btn:focus-visible { outline: 3px solid var(--lab-hi); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .dm-lb-btn:hover { background: var(--lab); border-color: var(--lab); } }
+.dm-lb-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; }
+@media (min-width: 760px) {
+  .dm-lb-prev, .dm-lb-next { position: absolute; top: 50%; margin-top: -24px; }
+  .dm-lb-prev { left: 24px; }
+  .dm-lb-next { right: 24px; }
+  .dm-lb-close { top: 22px; right: 24px; }
+}
+
+/* open/close + image swap: the Web Animations API in app.js drives the grow-from-card and the backdrop fade */
+html.lb-open { overflow: hidden; }
+html.lb-open .sticky { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .dm-card { transition: none; }
+}
+
 .faq { border-top: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }
 summary {
