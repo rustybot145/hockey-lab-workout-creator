@@ -37,4 +37,4 @@ class Handler(SimpleHTTPRequestHandler):
 
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 4310
 print(f"http://localhost:{port}")
-ThreadingHTTPServer(("127.0.0.1", port), Handler)  # this machine only, not the whole Wi-Fi.serve_forever()
+ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()  # this machine only, not the whole Wi-Fi
