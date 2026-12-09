@@ -50,18 +50,24 @@ h1, h2 {
 h2 { font-size: clamp(1.9rem, 7.4vw, 2.9rem); margin-bottom: 26px; }
 h1 em, h2 em { font-style: normal; color: var(--lab); }
 /* hero: a smaller lead-in, then the payoff big and tilted like the logo */
-.offer h1 { font-size: clamp(1.9rem, 8.4vw, 3rem); line-height: 1.1; }
-.offer h1 em { display: block; font-size: clamp(3rem, 14vw, 5.4rem); line-height: .95; margin-top: .08em; rotate: -3deg; }
+.offer h1 { font-size: clamp(1.45rem, 7vw, 3rem); line-height: 1.1; }
+.offer h1 em { display: block; font-size: clamp(2.1rem, 11.2vw, 5.4rem); line-height: .95; margin-top: .08em; rotate: -3deg; }
 h3 { font: 600 1.12rem/1.3 var(--body); }
 
 .eyebrow {
-  font: 600 .86rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase;
+  font: 600 .9rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase;
   color: var(--tan); margin-bottom: 14px;
 }
 
 /* logo, small, top left */
 .top { display: flex; align-items: center; height: 64px; padding-top: env(safe-area-inset-top); }
 .top .logo { width: 66px; height: auto; }
+@media (max-width: 759px) {
+  .top { height: 52px; }
+  .top .logo { width: 54px; }
+  .offer { padding: 4px 0 12px; }
+  .offer .sub { margin-top: 12px; font-size: 1rem; line-height: 1.45; max-width: 31ch; }
+}
 
 /* 1. offer */
 .offer { text-align: center; padding: clamp(18px, 5vh, 52px) 0 26px; }
@@ -69,13 +75,31 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 
 /* 2. VSL */
 .vsl { max-width: 440px; }
+
+/* first screen on phones (under 760px): logo, offer, VSL and buy button together. The VSL slot is the only part that
+   gives: it starts at its full 4:5 size and shrinks to whatever height the screen has left (never under 220px); spare
+   height on tall phones goes evenly into the gaps. Tablets and desktop keep the original full-size 440px frame. */
+@media (max-width: 759px) {
+  .hero { display: flex; flex-direction: column; justify-content: space-between; height: 100vh; height: 100svh; min-height: 540px; }
+  .hero > * { flex-shrink: 0; }
+  .hero .vsl { flex: 0 1 calc(min(440px, 100vw - 40px) * 1.25); min-height: 220px; container-type: size; }
+  .hero .frame { height: 100cqh; margin-inline: auto; }
+}
 .frame {
   position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px; background: var(--bg-2);
   box-shadow: 0 1px 0 rgba(52, 120, 240, .25) inset, 0 24px 60px -20px rgba(52, 120, 240, .18), 0 10px 30px rgba(0, 0, 0, .5);
 }
 
 /* 3. buy */
-.buy { max-width: 440px; padding: 22px 0 8px; text-align: center; }
+.buy { max-width: 440px; padding: 22px 0 0; text-align: center; }
+.buy-micro { max-width: 440px; text-align: center; padding-bottom: 8px; }
+@media (max-width: 759px) {
+  .buy { padding: 14px 0 max(16px, env(safe-area-inset-bottom)); }
+  .buy-micro { margin-top: 0; padding-bottom: 0; }
+}
+/* short centred lines and subtext: no lone word on the last line */
+.micro, footer p { text-wrap: balance; }
+.dms-sub, .offer .sub { text-wrap: pretty; }
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 60px; padding: 14px 22px;
   background: var(--lab); color: var(--on-lab); border-radius: 12px; text-decoration: none;
@@ -89,7 +113,7 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
   .cta:hover { background: var(--lab-hi); transform: translateY(-2px); }
   summary:hover { color: var(--lab); }
 }
-.micro { margin-top: 12px; font: 600 .82rem/1.4 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.micro { margin-top: 12px; font: 600 .9rem/1.4 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 
 /* tapped buy button: swap the label for a spinner + "Opening checkout" right away */
 .cta.loading, .sticky.loading { pointer-events: none; font-size: 0; }
@@ -131,7 +155,7 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .stack.armed .total b { transform: scale(.6) rotate(-6deg); opacity: 0; }
 .stack.armed.go .total b { transform: none; opacity: 1; }
 .math { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.math span { flex: 1 1 140px; text-align: center; padding: 10px 8px; border: 1px dashed rgba(52, 120, 240, .45); border-radius: 10px; font: 600 .8rem/1.2 var(--label); letter-spacing: .05em; white-space: nowrap; text-transform: uppercase; color: var(--mute); }
+.math span { flex: 1 1 140px; text-align: center; padding: 10px 8px; border: 1px dashed rgba(52, 120, 240, .45); border-radius: 10px; font: 600 .9rem/1.2 var(--label); letter-spacing: .05em; white-space: nowrap; text-transform: uppercase; color: var(--mute); }
 .math strong { color: var(--lab); font-weight: 600; }
 
 /* 4. info blocks */
@@ -172,16 +196,16 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .dm-card:focus-visible { outline: 3px solid var(--lab-hi); outline-offset: 4px; }
 
 /* phone: a dropped pile. Each card lands a little lower, on alternating sides, over the bottom of the one before,
-   so every card keeps its opening lines in view and a full-width strip to tap */
-/* (each --y is set so the card above is cut in the gap between two text lines, measured from the images) */
+   so every card keeps its opening lines in view and a full-width strip to tap. The longest-opening message
+   ("I have seen a ton of your reels") sits on top, fully readable */
 /* (each --y is set so the card above is cut in the gap between two text lines, measured from the images; side shifts
    stay ~5% so the strip a lower card leaves uncovered is the bubble's padding, not half-words) */
-.dm-pile { --h: 125; --amp: .45; } /* --amp: phones float less, so the cut lines barely shift */
+.dm-pile { --h: 123; --amp: .45; } /* --amp: phones float less, so the cut lines barely shift */
 .dm-1 { --x: 6;  --y: 0;    --w: 82; --r: -1.5deg; --z: 1; }
 .dm-2 { --x: 11; --y: 22.9; --w: 82; --r: .75deg;  --z: 2; }
 .dm-3 { --x: 6;  --y: 39.1; --w: 82; --r: -.5deg;  --z: 3; }
 .dm-4 { --x: 10; --y: 55.9; --w: 82; --r: 1deg;    --z: 4; }
-.dm-5 { --x: 8;  --y: 77.3; --w: 80; --r: -1deg;   --z: 5; }
+.dm-5 { --x: 8;  --y: 75.4; --w: 80; --r: -1deg;   --z: 5; }
 
 /* desktop: one bunch around the long message in the middle; the lower two tuck up under the top three.
    Overlaps land on blank parts of each screenshot (dm4's empty top right, dm1's heart row, dm5's top padding) */
@@ -190,8 +214,8 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
   .dm-1 { --x: 0;  --y: 7;  --w: 36; --r: -5deg;   --z: 1; }
   .dm-2 { --x: 33; --y: 0;  --w: 34; --r: -1.5deg; --z: 4; }
   .dm-3 { --x: 66; --y: 4;  --w: 33; --r: 4.5deg;  --z: 2; }
-  .dm-4 { --x: 13; --y: 19; --w: 36; --r: 3deg;    --z: 2; }
-  .dm-5 { --x: 47; --y: 27; --w: 38; --r: -3deg;   --z: 3; }
+  .dm-4 { --x: 47; --y: 27; --w: 38; --r: -3deg;   --z: 3; }
+  .dm-5 { --x: 13; --y: 19; --w: 36; --r: 3deg;    --z: 2; }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -276,7 +300,7 @@ details a { color: var(--lab); text-underline-offset: 3px; }
 
 footer { text-align: center; padding: 30px 0 110px; border-top: 1px solid var(--line); }
 footer img { width: 92px; height: auto; margin: 0 auto 12px; opacity: .85; }
-footer p { font: 600 .78rem/1.5 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+footer p { font: 600 .9rem/1.5 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 
 /* sticky buy bar on phones, once the main button is off screen */
 .sticky {
@@ -313,4 +337,11 @@ footer p { font: 600 .78rem/1.5 var(--label); letter-spacing: .06em; text-transf
   .rise { animation: none; opacity: 1; transform: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
+}
+
+/* 320px phones: keep the buy button on one line and the sub to two, so the first screen still fits */
+@media (max-width: 359px) {
+  .cta { font-size: 1.15rem; gap: 10px; }
+  .cta span { font-size: 1.5rem; padding-left: 10px; }
+  .offer .sub { font-size: .94rem; max-width: none; }
 }
