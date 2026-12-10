@@ -1,6 +1,6 @@
-// Workout Builder page: asks the 2 questions in plan.js one at a time, then draws this week's workout from buildPlan().
-// A.week = weeks finished; "Done with week N" moves them on (and up a level after every 4th week).
-const STORE = "hl-builder-2";
+// Workout Builder page: asks the 4 questions in plan.js one at a time, then draws the 4-week plan from buildPlan():
+// Week 1-4 tabs, each week's days with every drill's dose, speed and Wyatt's clip. A.week = the open tab.
+const STORE = "hl-builder-3";
 const $ = (s) => document.querySelector(s);
 const screens = { intro: $("#intro"), question: $("#question"), result: $("#result") };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -37,41 +37,70 @@ function ask() {
   card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
 }
 
-// ---- the workout ----
-function build(fresh) {
-  if (fresh) { try { localStorage.setItem(STORE, JSON.stringify(A)); } catch {} }
-  const p = buildPlan(A), name = (v) => QUESTIONS[0].options.find((o) => o.v === v).l;
-  $("[data-week]").textContent = p.week;
-  $("[data-weeks]").replaceChildren(...Array.from({ length: p.weeks }, (_, i) => { const seg = el("i"); seg.style.setProperty("--p", i < p.week ? 1 : 0); return seg; }));
-  $("[data-summary]").textContent = `${name(p.level)} · Week ${p.week} of ${p.weeks} · ${p.minutes} minutes a day`;
-  $("[data-rest]").textContent = p.last ? "Last week of the program. Keep it up after, or change your answers to start over."
-    : p.next ? `Do it every day this week. After this week you move up to ${name(p.next)}.` : "Do it every day this week. Stay consistent.";
-  const next = $("[data-next]");
-  next.hidden = p.last;
-  next.textContent = `I finished week ${p.week}`;
+// ---- the plan ----
+const label = (id, v) => QUESTIONS.find((q) => q.id === id).options.find((o) => o.v === v).l;
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(A)); } catch {} };
+let plan;
 
-  const box = el("div", "session"), head = el("header"), ol = el("ol");
-  const h = el("h4", "", p.title);
-  h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); // h4 look, correct outline (h1 → h2)
-  ol.setAttribute("role", "list"); // keeps list semantics in Safari with list-style: none
-  head.append(h, el("span", "on", `${p.drills.length} drills · ${p.minutes} min`));
-  ol.append(...p.drills.map((it, k) => {
-    const li = el("li", "ex"), txt = el("span"), b = el("button", "demo", "Watch");
-    txt.append(el("b", "", it.name), el("span", "", [it.rx, it.cue].filter(Boolean).join(". ")));
-    b.type = "button";
-    b.setAttribute("aria-label", `Watch Wyatt: ${it.name}`);
-    b.addEventListener("click", () => play(p.drills, k));
-    li.append(el("span", "n", k + 1), txt, b);
-    return li;
+function build(fresh) {
+  if (fresh) { A.week = 0; save(); }
+  plan = buildPlan(A);
+  $("[data-summary]").textContent = `${label("age", plan.age)} · ${label("level", plan.level)} · ${plan.days} days a week · ${plan.minutes} min`;
+  const row = (dt, dd, sub) => { const d = el("dd", "", dd); if (sub) d.append(el("span", "", sub)); return [el("dt", "", dt), d]; };
+  $("[data-dose]").replaceChildren(
+    ...row("Speed", plan.tempo.l, plan.tempo.d),
+    ...row("Rounds", `${plan.sets} times through every drill`, "Wyatt's rule. Finish all 5 before the next drill."),
+    ...row("Reps", `About ${Math.round(plan.load * 20) * 5}% of the course numbers`, "Set by your age and level."),
+    ...row("Rest", `${plan.rest} s between rounds`));
+  $("[data-weeks]").replaceChildren(...plan.weeks.map((w, i) => {
+    const t = el("button", "tab", `Week ${w.n}`);
+    t.type = "button"; t.id = `tab-${i}`;
+    t.setAttribute("role", "tab"); t.setAttribute("aria-controls", "week-panel");
+    t.addEventListener("click", () => openWeek(i));
+    t.addEventListener("keydown", (e) => { // arrow keys move between tabs
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: plan.weeks.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      openWeek((to + plan.weeks.length) % plan.weeks.length, true);
+    });
+    return t;
   }));
-  const watch = el("button", "cta watch", "▶  Watch the workout");
-  watch.type = "button";
-  watch.setAttribute("aria-label", "Watch the workout");
-  watch.addEventListener("click", () => play(p.drills, 0));
-  box.append(head, ol, el("p", "sub", `You need ${p.gear}.`), watch);
-  $("[data-workout]").replaceChildren(box);
+  $("[data-rest]").textContent = `Train ${plan.days} days a week, with a day off between when you can. Stay consistent.`;
+  openWeek(Math.min(Math.max(0, A.week | 0), plan.weeks.length - 1));
   show("result");
   if (fresh) $("#r-title").focus({ preventScroll: true });
+}
+
+function openWeek(i, focus) {
+  A.week = i; save();
+  const w = plan.weeks[i];
+  $("[data-weeks]").querySelectorAll(".tab").forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+  if (focus) $(`#tab-${i}`).focus();
+  const panel = $("[data-workout]");
+  panel.setAttribute("aria-labelledby", `tab-${i}`);
+  panel.replaceChildren(el("p", "focus", w.focus), ...w.days.map((day) => {
+    const box = el("div", "session"), head = el("header"), ol = el("ol");
+    const h = el("h4", "", `Day ${day.n}`);
+    h.setAttribute("role", "heading"); h.setAttribute("aria-level", "2"); // h4 look, correct outline (h1 → h2)
+    ol.setAttribute("role", "list"); // keeps list semantics in Safari with list-style: none
+    head.append(h, el("span", "on", `${day.drills.length} drills · about ${day.mins} min`));
+    ol.append(...day.drills.map((it, k) => {
+      const li = el("li", "ex"), txt = el("span"), name = el("b", "", it.name), b = el("button", "demo", "Watch");
+      if (it.isNew) name.append(" ", el("i", "new", "New"));
+      txt.append(name, el("span", "", it.rx), el("span", "cue", it.cue));
+      b.type = "button";
+      b.setAttribute("aria-label", `Watch Wyatt: ${it.name}`);
+      b.addEventListener("click", () => play(day.drills, k));
+      li.append(el("span", "n", k + 1), txt, b);
+      return li;
+    }));
+    const watch = el("button", "cta watch", "▶  Watch the workout");
+    watch.type = "button";
+    watch.setAttribute("aria-label", `Watch day ${day.n}`);
+    watch.addEventListener("click", () => play(day.drills, 0));
+    box.append(head, ol, watch);
+    return box;
+  }), el("p", "sub", "You need your stick, 5 pucks and something to go around, like a cone."));
 }
 
 // ---- Wyatt doing it ----
@@ -106,10 +135,12 @@ player.addEventListener("close", () => { video.pause(); video.removeAttribute("s
 player.addEventListener("click", (e) => { if (e.target === player) player.close(); });  // tap outside
 
 // ---- wiring ----
-$("[data-start]").addEventListener("click", () => { A = { week: 0 }; at = 0; ask(); });
+$("[data-start]").addEventListener("click", () => { A = {}; at = 0; ask(); });
 $("[data-back]").addEventListener("click", () => { if (at === 0) show("intro"); else { at--; ask(); } });
-$("[data-rebuild]").addEventListener("click", () => { A.week = 0; at = 0; ask(); });
-$("[data-next]").addEventListener("click", () => { A.week = (A.week || 0) + 1; build(true); scrollTo(0, 0); });
+$("[data-rebuild]").addEventListener("click", () => { at = 0; ask(); });
 
-// came back later: show their workout
-try { const saved = JSON.parse(localStorage.getItem(STORE)); if (WORKOUTS[saved?.level] && saved.minutes) { A = saved; build(false); } } catch {}
+// came back later: show their plan, on the week they had open
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE));
+  if (saved && QUESTIONS.every((q) => q.options.some((o) => o.v === saved[q.id]))) { A = saved; build(false); }
+} catch {}

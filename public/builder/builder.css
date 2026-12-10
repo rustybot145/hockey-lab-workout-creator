@@ -91,7 +91,7 @@ footer { position: relative; z-index: 1; }
 .progress i { --c: var(--accent); }
 
 /* logo + name */
-.brand { margin-bottom: 18px; font: 600 .86rem/1.2 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.brand { margin-bottom: 18px; font: 600 .9rem/1.2 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 
 /* result */
 #result { align-items: stretch; }
@@ -103,14 +103,14 @@ footer { position: relative; z-index: 1; }
 .session { margin-top: 16px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; }
 .session header { padding: 14px 16px 12px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .session h4 { font: 400 1.3rem/1.1 var(--display); text-transform: uppercase; color: var(--accent); }
-.session .on { display: block; margin-top: 4px; font: 600 .86rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.session .on { display: block; margin-top: 4px; font: 600 .9rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .session ol { list-style: none; counter-reset: ex; }
 .ex { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--line); }
 .ex .n { font: 400 1.3rem/1 var(--display); color: var(--accent); text-align: center; }
 .demo {
   min-height: 44px; max-width: 108px; padding: 6px 12px; border-radius: 10px; cursor: pointer; text-align: center;
   background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1.5px solid var(--accent); color: var(--ink);
-  font: 700 .8rem/1.15 var(--label); transition: background .2s;
+  font: 700 .9rem/1.15 var(--label); transition: background .2s;
 }
 .demo:hover { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 .demo:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -119,10 +119,35 @@ footer { position: relative; z-index: 1; }
 .session .watch { display: block; width: calc(100% - 32px); margin: 6px 16px 16px; min-height: 52px; }
 
 #result > .ghost { margin-top: 12px; }
-#result > .next { margin-top: 20px; }
-#result > .next[hidden] { display: none; }
-#result .progress { margin-bottom: 14px; }
 #result h1 em { display: inline-block; font-size: 1em; margin: 0 0 0 .1em; }
+
+/* how hard: one hairline row each for speed, rounds, reps and rest */
+.dose { display: grid; grid-template-columns: auto 1fr; margin-top: 18px; border-top: 1px solid var(--line); }
+.dose dt, .dose dd { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.dose dt { padding-right: 16px; font: 600 .9rem/1.45 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.dose dd { font-weight: 600; line-height: 1.35; }
+.dose dd span { display: block; margin-top: 2px; color: var(--mute); font-weight: 400; font-size: .95rem; }
+
+/* Week 1-4 tabs: one row, sticky so the week stays switchable while scrolling its days */
+.weeks {
+  position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  margin: 22px -20px 0; padding: 10px 20px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+}
+.tab {
+  min-height: 48px; border-radius: 12px; cursor: pointer; background: var(--bg-2); border: 1.5px solid var(--line); color: var(--mute);
+  font: 600 .95rem/1 var(--label); letter-spacing: .08em; text-transform: uppercase; transition: border-color .2s, background .2s, color .2s;
+}
+.tab:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.week .focus { margin-top: 14px; font: 600 .9rem/1.4 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.week > .sub { margin-top: 14px; color: var(--mute); font-size: .95rem; }
+.ex .cue { color: var(--accent); font-size: .9rem; }
+.ex .new {
+  display: inline-block; margin-left: 4px; padding: 3px 7px; border-radius: 6px; vertical-align: 1px; font: 600 .875rem/1 var(--label);
+  font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
 
 /* Wyatt doing it */
 .player {
@@ -184,11 +209,14 @@ body:has(#result[hidden]) footer { display: none; }
   .hero h1 em::after { animation: none; transform: none; }
 }
 
-/* minutes: one row of numbers */
-.choices[data-layout="three"] { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.choices[data-layout="three"] .choice { justify-items: center; text-align: center; padding: 10px 0; min-height: 84px; }
-.choices[data-layout="three"] .choice b { font: 400 2rem/1 var(--display); }
-.choices[data-layout="three"] .choice[aria-pressed="true"] b::after { content: none; }
+/* minutes, days: one row of big numbers; age: 2 × 2 */
+.choices[data-layout="nums"] { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.choices[data-layout="two"] { grid-template-columns: 1fr 1fr; }
+.choices:is([data-layout="nums"], [data-layout="two"]) .choice { justify-items: center; text-align: center; padding: 10px 0; min-height: 84px; }
+.choices:is([data-layout="nums"], [data-layout="two"]) .choice b { font: 400 2rem/1 var(--display); }
+.choices[data-layout="two"] .choice b { font-size: 1.6rem; }
+.choices:is([data-layout="nums"], [data-layout="two"]) .choice[aria-pressed="true"] b::after { content: none; }
+.choices:is([data-layout="nums"], [data-layout="two"]) .choice[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* ---- Hockey Lab additions ---- */
 #intro .mark { width: 130px; height: auto; margin: 0 auto; animation: fade .6s ease both; }
