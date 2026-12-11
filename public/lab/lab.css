@@ -28,6 +28,7 @@ h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
 
 /* buttons */
 .nav { display: flex; gap: 10px; margin-top: 22px; }
+button, .cta { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .go, .ghost { min-height: 52px; padding: 12px 20px; border-radius: 12px; font: 600 1.05rem var(--body); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
 .go { flex: 1; background: var(--lab); color: #fff; border: 0; font: 400 1.2rem/1 var(--display); text-transform: uppercase; }
 .go:hover { background: var(--lab-hi); }
@@ -62,7 +63,6 @@ h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
 .drill h2 { margin-top: 18px; font-size: clamp(1.7rem, 7.4vw, 2.5rem); }
 .dose { display: inline-block; align-self: flex-start; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(52, 120, 240, .16); border: 1px solid rgba(52, 120, 240, .45); font-weight: 600; font-size: .98rem; }
 .cue { color: var(--ink); margin-top: 10px; }
-.source { color: var(--mute); font-size: .85rem; margin-top: 8px; }
 
 /* 3. done */
 .finisher { padding: 16px 20px; border-left: 3px solid var(--lab); background: var(--bg-2); border-radius: 4px 12px 12px 4px; }
@@ -89,4 +89,14 @@ h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
   .drill .nav { margin-top: 16px; }
   .mark { width: 72px; margin-bottom: 14px; }
   .levels { gap: 8px; }
+}
+
+/* phones: the drill screen is one fixed-height app screen. Clip runs edge to edge, buttons sit at the bottom under the thumb.
+   On short phones the clip shrinks (whole frame, narrower) so nothing ever scrolls. */
+@media (max-width: 600px) {
+  .drill { height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 0; justify-content: flex-start; }
+  .drill video { width: calc(100% + 40px); max-width: none; height: calc(100vw * 1.25); flex: 0 1 auto; min-height: 0; aspect-ratio: auto; margin-inline: -20px; border-radius: 0; object-fit: contain; background: none; }
+  .drill h2 { margin-top: 16px; }
+  .drill .nav { margin-top: auto; padding-top: 16px; }
+  .drill .nav .ghost { flex: 0 0 96px; }
 }

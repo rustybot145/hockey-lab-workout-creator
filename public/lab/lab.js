@@ -1,5 +1,6 @@
 // Free Lab Session: pick a level, then click straight through 3 drills. Free products use only Wyatt's PUBLIC reels (never the
-// paid lessons). Each drill's name and cue are his burned-in captions from the reel in `reel`; its clip is 4 s of that reel.
+// paid lessons). Each drill's name and cue are his burned-in captions from the reel in `reel`; its clip is 4 s of that reel
+// (`reel` is kept as the source citation, not shown).
 // Easy = one puck, standing dribbles. Medium = more pucks and obstacles to go around. Hard = handling through a stick,
 // eyes closed, fakes and footwork.
 const LEVELS = {
@@ -60,7 +61,6 @@ function drill(i) {
   $("[data-dose]").textContent = `Go for ${d.reps ? `${d.reps} reps` : "45 seconds"}, then rest 30 seconds.`;
   $("[data-cue]").textContent = d.cue || "";
   $("[data-cue]").hidden = !d.cue;
-  $("[data-reel]").href = `https://www.instagram.com/reel/${d.reel}/`;
   $("[data-next]").textContent = i < 2 ? `Next: drill ${i + 2}` : "Finish";
   show("drill");
 }
