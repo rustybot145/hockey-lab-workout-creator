@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0c">
+<title>Free Lab Session · Hockey Lab</title>
+<meta name="description" content="Pick your level and get a free 3-drill at-home stickhandling workout from Wyatt Beck's Hockey Lab.">
+<meta property="og:title" content="Free Lab Session · Hockey Lab">
+<meta property="og:description" content="Pick your level. Get a 3-drill at-home stickhandling workout.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lab/lab.css?v=3">
+</head>
+<body>
+<main>
+  <!-- 1. pick a level -->
+  <section class="screen pick" data-screen="pick">
+    <img class="mark" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="92" height="77" alt="Hockey Lab">
+    <p class="eyebrow">Free · Lab Session</p>
+    <h1>Pick your level. <em>Get your workout.</em></h1>
+    <p class="lede">3 drills from Wyatt's reels. About 10 minutes, at home.</p>
+    <div class="levels" role="group" aria-label="Your level">
+      <button type="button" data-level="beginner"><b>Beginner</b><span>Learning to handle the puck</span></button>
+      <button type="button" data-level="intermediate"><b>Intermediate</b><span>Comfortable, want quicker hands</span></button>
+      <button type="button" data-level="advanced"><b>Advanced</b><span>Ready for harder drills</span></button>
+    </div>
+  </section>
+
+  <!-- 2. what you need + how it works -->
+  <section class="screen intro" data-screen="intro" hidden>
+    <p class="eyebrow" data-level-name></p>
+    <h2 tabindex="-1">Your <em>Lab Session</em></h2>
+    <dl class="facts">
+      <div><dt>You need</dt><dd data-need></dd></div>
+      <!-- the timing is ours (his reels show the drills, not the times): needs Wyatt's OK -->
+      <div><dt>How</dt><dd>45 seconds each drill, 30 seconds rest. Go through all 3, then repeat. 3 rounds.</dd></div>
+    </dl>
+    <ol class="preview" role="list" data-preview></ol>
+    <p class="safe">Train in a clear space and stop if anything hurts.</p>
+    <div class="nav">
+      <button type="button" class="ghost" data-go="pick">Change level</button>
+      <button type="button" class="go" data-go="1">Start drill 1</button>
+    </div>
+  </section>
+
+  <!-- 3. one drill at a time -->
+  <section class="screen drill" data-screen="drill" hidden>
+    <div class="top">
+      <p class="eyebrow" data-count></p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <video data-video muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <h2 tabindex="-1" data-name></h2>
+    <p class="dose" data-dose></p>
+    <p class="cue" data-cue></p>
+    <p class="source">From <a data-reel target="_blank" rel="noopener">this reel</a> by @whockeylab</p>
+    <div class="nav">
+      <button type="button" class="ghost" data-prev>Back</button>
+      <button type="button" class="go" data-next></button>
+    </div>
+  </section>
+
+  <!-- 4. finisher + next step -->
+  <section class="screen done" data-screen="done" hidden>
+    <p class="finisher"><b>Last thing:</b> end with quick touches until your forearms burn.</p>
+    <div class="next">
+      <p class="eyebrow">Want the full program?</p>
+      <h2 tabindex="-1">That was one <em>Lab Session.</em></h2>
+      <p>Puck Control Academy is the full plan: 4 modules and 15 drills, each one with its video plus the reps and rest. Go in order, or let the Workout Builder plan your day.</p>
+      <a class="cta" href="/academy">See the Academy <span>$48</span></a>
+      <p class="fine">One payment. Yours to keep.</p>
+    </div>
+    <div class="nav">
+      <button type="button" class="ghost" data-go="1">Next round</button>
+      <button type="button" class="ghost" data-go="pick">Pick another level</button>
+    </div>
+  </section>
+
+</main>
+<script src="/lab/lab.js?v=3" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+@font-face { font-family: "Knewave"; src: url(/academy/fonts/knewave.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/academy/fonts/barlow-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(/academy/fonts/barlow-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(/academy/fonts/barlow-cond-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+/* same colors and type as the Academy page (/academy/styles.css) */
+:root {
+  --bg: #0b0c0c; --bg-2: #141615; --ink: #eef2ec; --mute: #bcae96; --line: rgba(238, 242, 236, .12);
+  --lab: #3478f0; --lab-hi: #5a95f5; --tan: #dcc49a;
+  --display: "Knewave", "Arial Black", sans-serif; --body: "Barlow", system-ui, sans-serif; --label: "Barlow Condensed", "Barlow", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lab); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+
+main { width: min(560px, 100% - 40px); margin-inline: auto; padding: max(24px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom)); }
+.screen { min-height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 1.02; text-wrap: balance; }
+h1 em, h2 em { font-style: normal; color: var(--lab); }
+h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
+.eyebrow { font: 600 .9rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--tan); margin-bottom: 12px; }
+.mark { width: 92px; height: auto; margin-bottom: 22px; }
+
+/* buttons */
+.nav { display: flex; gap: 10px; margin-top: 22px; }
+.go, .ghost { min-height: 52px; padding: 12px 20px; border-radius: 12px; font: 600 1.05rem var(--body); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+.go { flex: 1; background: var(--lab); color: #fff; border: 0; font: 400 1.2rem/1 var(--display); text-transform: uppercase; }
+.go:hover { background: var(--lab-hi); }
+.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+.ghost:hover { border-color: var(--lab); }
+.go:active, .ghost:active, .levels button:active, .cta:active { transform: scale(.98); }
+
+/* 1. pick */
+.pick h1 { font-size: clamp(1.6rem, 7.6vw, 3rem); }
+.pick h1 em { display: block; font-size: 1.45em; line-height: .95; margin-top: .08em; rotate: -3deg; }
+.lede { color: var(--mute); margin: 16px 0 26px; }
+.levels { display: grid; gap: 12px; }
+.levels button {
+  display: grid; gap: 2px; text-align: left; padding: 16px 20px; min-height: 64px;
+  font: inherit; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.levels b { font: 400 1.35rem/1.1 var(--display); text-transform: uppercase; }
+.levels span { color: var(--mute); font-size: .95rem; }
+.levels button:hover { border-color: var(--lab); background: #17203a; }
+
+/* 2. intro */
+.facts { display: grid; gap: 10px; margin-top: 18px; }
+.facts div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
+.facts dt { font: 600 .85rem/1.9 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--tan); }
+.preview { list-style: none; display: grid; gap: 8px; margin-top: 22px; }
+.preview li { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+.preview b { font: 400 1.1rem/1.15 var(--display); text-transform: uppercase; }
+.n { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lab); color: #fff; font: 400 .95rem/1 var(--display); }
+
+/* 3. drill: one per screen */
+.drill .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.drill .top .eyebrow { margin: 0; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); transition: background .3s; }
+.dots i.on { background: var(--lab); }
+.drill video {
+  height: min(52svh, (100vw - 40px) * 1.25, 600px); width: auto; aspect-ratio: 4 / 5; margin-inline: auto;
+  object-fit: cover; background: #000; border-radius: 16px;
+}
+.drill h2 { margin-top: 18px; font-size: clamp(1.7rem, 7.4vw, 2.5rem); }
+.dose { display: inline-block; align-self: flex-start; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(52, 120, 240, .16); border: 1px solid rgba(52, 120, 240, .45); font-weight: 600; font-size: .98rem; }
+.cue { color: var(--ink); margin-top: 10px; }
+.source { color: var(--mute); font-size: .85rem; margin-top: 8px; }
+
+/* 4. done */
+.finisher { padding: 16px 20px; border-left: 3px solid var(--lab); background: var(--bg-2); border-radius: 4px 12px 12px 4px; }
+.finisher b { color: var(--tan); font-weight: 600; }
+.next { margin-top: 18px; padding: 26px 22px; border-radius: 20px; background: linear-gradient(160deg, #17203a, var(--bg-2) 70%); border: 1px solid rgba(52, 120, 240, .35); }
+.next h2 { margin-bottom: 12px; }
+.next p { color: var(--mute); }
+.cta {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; min-height: 56px; padding: 14px 22px;
+  background: var(--lab); color: #fff; text-decoration: none; border-radius: 12px; font: 400 1.25rem/1 var(--display); text-transform: uppercase;
+  transition: background .2s, transform .2s;
+}
+.cta span { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .4); }
+.cta:hover { background: var(--lab-hi); }
+.next .fine { font-size: .85rem; margin-top: 10px; text-align: center; }
+.done .nav .ghost { flex: 1; }
+.safe { color: var(--mute); font-size: .85rem; margin-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .pick h1 em { rotate: 0deg; } }
+/* short phones (SE size): smaller clip so the whole drill screen fits without scrolling */
+@media (max-height: 720px) {
+  .drill video { height: min(40svh, (100vw - 40px) * 1.25); }
+  .drill h2 { margin-top: 12px; }
+  .drill .nav { margin-top: 16px; }
+}
