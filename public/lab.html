@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lab/lab.css?v=3">
+<link rel="stylesheet" href="/lab/lab.css?v=4">
 </head>
 <body>
 <main>
@@ -27,26 +27,10 @@
       <button type="button" data-level="intermediate"><b>Intermediate</b><span>Comfortable, want quicker hands</span></button>
       <button type="button" data-level="advanced"><b>Advanced</b><span>Ready for harder drills</span></button>
     </div>
-  </section>
-
-  <!-- 2. what you need + how it works -->
-  <section class="screen intro" data-screen="intro" hidden>
-    <p class="eyebrow" data-level-name></p>
-    <h2 tabindex="-1">Your <em>Lab Session</em></h2>
-    <dl class="facts">
-      <div><dt>You need</dt><dd data-need></dd></div>
-      <!-- the timing is ours (his reels show the drills, not the times): needs Wyatt's OK -->
-      <div><dt>How</dt><dd>45 seconds each drill, 30 seconds rest. Go through all 3, then repeat. 3 rounds.</dd></div>
-    </dl>
-    <ol class="preview" role="list" data-preview></ol>
     <p class="safe">Train in a clear space and stop if anything hurts.</p>
-    <div class="nav">
-      <button type="button" class="ghost" data-go="pick">Change level</button>
-      <button type="button" class="go" data-go="1">Start drill 1</button>
-    </div>
   </section>
 
-  <!-- 3. one drill at a time -->
+  <!-- 2. one drill at a time -->
   <section class="screen drill" data-screen="drill" hidden>
     <div class="top">
       <p class="eyebrow" data-count></p>
@@ -63,7 +47,7 @@
     </div>
   </section>
 
-  <!-- 4. finisher + next step -->
+  <!-- 3. finisher + next step -->
   <section class="screen done" data-screen="done" hidden>
     <p class="finisher"><b>Last thing:</b> end with quick touches until your forearms burn.</p>
     <div class="next">
@@ -80,6 +64,6 @@
   </section>
 
 </main>
-<script src="/lab/lab.js?v=3" defer></script>
+<script src="/lab/lab.js?v=4" defer></script>
 </body>
 </html>
