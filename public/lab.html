@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lab/lab.css?v=5">
+<link rel="stylesheet" href="/lab/lab.css?v=6">
 </head>
 <body>
 <main>
@@ -53,8 +53,19 @@
       <p class="eyebrow">Want the full program?</p>
       <h2 tabindex="-1">That was one <em>Lab Session.</em></h2>
       <p>Puck Control Academy is the full plan: 4 modules and 15 drills, each one with its video plus the reps and rest. Go in order, or let the Workout Builder plan your day.</p>
-      <a class="cta" href="/academy">See the Academy <span>$48</span></a>
-      <p class="fine">One payment. Yours to keep.</p>
+      <form class="join" data-join action="/api/waitlist" method="post" novalidate>
+        <input type="hidden" name="source" value="lab">
+        <label class="sr" for="join-email-lab">Your email</label>
+        <input class="join-email" id="join-email-lab" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" required aria-describedby="join-msg-lab">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+        <button class="cta" type="submit">Join the waitlist</button>
+        <p class="join-msg" id="join-msg-lab" data-join-msg role="alert" hidden></p>
+      </form>
+      <div class="joined" data-joined tabindex="-1" hidden>
+        <p class="joined-title" data-joined-title>You're on the list.</p>
+        <p>Check your inbox for what's inside. <a href="/academy">See the Academy</a>.</p>
+      </div>
+      <p class="fine">Free to join. $48 for the first 25 spots, then $68.</p>
     </div>
     <div class="nav">
       <button type="button" class="ghost" data-go="1">Next round</button>
@@ -64,5 +75,6 @@
 
 </main>
 <script src="/lab/lab.js?v=5" defer></script>
+<script src="/academy/waitlist.js?v=1" defer></script>
 </body>
 </html>
