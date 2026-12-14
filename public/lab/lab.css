@@ -78,6 +78,10 @@ button, .cta { -webkit-tap-highlight-color: transparent; touch-action: manipulat
 .cta span { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .4); }
 .cta:hover { background: var(--lab-hi); }
 .next .fine { font-size: .85rem; margin-top: 10px; text-align: center; }
+.next .bonus { font-size: .92rem; line-height: 1.4; text-wrap: balance; }
+html.is-joined .next .bonus { display: none; }
+.bonus b { display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 6px; background: rgba(52, 120, 240, .2); color: var(--lab-hi);
+  font: 600 .78rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; vertical-align: 1px; }
 /* waitlist sign-up (/academy/waitlist.js): same field + button as /academy */
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .join { display: grid; gap: 10px; margin-top: 20px; }
@@ -112,6 +116,9 @@ button, .cta { -webkit-tap-highlight-color: transparent; touch-action: manipulat
   .done .nav { margin-top: 14px; }
   .join, .joined { margin-top: 14px; }
   .join-email { min-height: 50px; }
+  .next .bonus { font-size: .84rem; margin-top: 8px; }
+  .next h2 { margin-bottom: 8px; }
+  .next > p:not(.eyebrow):not(.bonus) { font-size: 1rem; line-height: 1.45; }
 }
 
 /* phones: the drill screen is one fixed-height app screen. Clip runs edge to edge, buttons sit at the bottom under the thumb.

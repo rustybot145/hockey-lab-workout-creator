@@ -1,5 +1,5 @@
 // Waitlist sign-up, shared by /academy and the Lab Session. Every form[data-join] posts {email, source, hp_field} to
-// /api/waitlist; on success every form on the page swaps to its thank-you ([data-joined], the element right after it).
+// /api/waitlist; on success every form on the page swaps to its thank-you (the [data-joined] next to it, same parent).
 // A joined visitor is remembered on this device, so they see "You're on the list" instead of the form next time.
 const SEEN = "pca-waitlist";
 const forms = [...document.querySelectorAll("form[data-join]")];
@@ -8,11 +8,11 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function joined(already, focus) {
   document.documentElement.classList.add("is-joined");
   forms.forEach((f) => {
-    const done = f.nextElementSibling;
+    const done = f.parentElement.querySelector("[data-joined]");
     done.querySelector("[data-joined-title]").textContent = already ? "You're already on the list." : "You're on the list.";
     f.hidden = true; done.hidden = false;
   });
-  if (focus) focus.nextElementSibling.focus();
+  if (focus) focus.parentElement.querySelector("[data-joined]").focus();
 }
 try { if (localStorage.getItem(SEEN)) joined(true); } catch {}
 

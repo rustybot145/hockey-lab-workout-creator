@@ -68,7 +68,8 @@ async function welcome(resend, to) {
   if (!r.ok) console.error("welcome", r.status, (await r.text()).slice(0, 300));
 }
 
-// ---- Welcome email, in Wyatt's words (needs his OK, agreement §4). Facts only from /academy and course.json; no launch date.
+// ---- Welcome email, in Wyatt's words (needs his OK, agreement §4). Facts only from /academy, /warmup and course.json.
+// No price (not revealed yet) and no launch date. The bonus comes with the purchase, not with the signup.
 const LAB = "https://www.puckcontrolacademy.com/lab";
 const MODULES = [
   ["Start Here", "The course tour. I show you how the program works."],
@@ -90,7 +91,7 @@ ${MODULES.map(([t, d]) => `${t}. ${d}`).join("\n")}
 
 Plus the Workout Builder. Answer a few questions and it plans your week of at-home stickhandling.
 
-The price: $48 for the first 25 spots, then $68. One payment, and it's yours to keep.
+Waitlist bonus: my Warm-up Routine, the 11 moves I do before every workout and every game. It's yours free when you buy the Academy at launch.
 
 Want to start now? Run a free Lab Session: 3 drills, about 10 minutes, at home.
 ${LAB}
@@ -116,7 +117,7 @@ const HTML = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewp
   `<tr><td style="padding:10px 0;border-bottom:1px solid #262a28;font:16px/1.45 Helvetica,Arial,sans-serif;color:#eef2ec"><b style="color:#3478f0">${t}</b><br><span style="color:#bcae96">${d}</span></td></tr>`).join("")}</table>
 <p style="${P}">15 drill videos, all at real speed. Everything runs at home, off the ice. Your stick, a few pucks, something to go around like a cone, and a smooth surface.</p>
 <p style="${P}">Plus the <b>Workout Builder</b>. Answer a few questions and it plans your week of at-home stickhandling.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 20px"><tr><td style="border:1px dashed #3478f0;border-radius:10px;padding:16px;font:16px/1.5 Helvetica,Arial,sans-serif;color:#eef2ec"><b style="color:#3478f0;font-size:22px">$48</b> for the first 25 spots, then $68.<br><span style="color:#bcae96">One payment, and it's yours to keep.</span></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 20px"><tr><td style="border:1px dashed #3478f0;border-radius:10px;padding:16px;font:16px/1.5 Helvetica,Arial,sans-serif;color:#eef2ec"><span style="font:600 12px/1 Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#5a95f5">Waitlist bonus</span><br><b style="display:inline-block;margin-top:6px;font:900 18px/1.2 'Arial Black',Impact,Helvetica,sans-serif;text-transform:uppercase;color:#eef2ec">My Warm-up Routine</b><br><span style="color:#bcae96">The 11 moves I do before every workout and every game. It's yours free when you buy the Academy at launch.</span></td></tr></table>
 <p style="${P}">Want to start now? Run a free Lab Session: 3 drills, about 10 minutes, at home.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr><td style="background:#3478f0;border-radius:10px"><a href="${LAB}" style="display:inline-block;padding:14px 22px;font:900 16px/1 'Arial Black',Impact,Helvetica,sans-serif;text-transform:uppercase;color:#ffffff;text-decoration:none">Start the free Lab Session</a></td></tr></table>
 <p style="margin:0;font:900 18px/1.3 'Arial Black',Impact,Helvetica,sans-serif;text-transform:uppercase;color:#dcc49a">Put in the work. Stay consistent.</p>

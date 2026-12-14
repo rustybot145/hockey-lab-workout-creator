@@ -54,8 +54,9 @@ const run = async (body, { origin = "https://www.puckcontrolacademy.com", method
 
   const { SUBJECT, TEXT, HTML } = handler.email;
   for (const t of [TEXT, HTML]) {
-    for (const must of ["$48", "25 spots", "$68", "One payment", "https://www.puckcontrolacademy.com/lab", "Hand Speed", "Puck Control", "Power And Movement", "Advanced Handling And Finesse", "Start Here", "Workout Builder"]) assert.ok(t.includes(must), must);
+    for (const must of ["Warm-up Routine", "11 moves", "free when you buy the Academy at launch", "https://www.puckcontrolacademy.com/lab", "Hand Speed", "Puck Control", "Power And Movement", "Advanced Handling And Finesse", "Start Here", "Workout Builder"]) assert.ok(t.includes(must), must);
     assert.ok(!/\bAI\b|guarantee|refund|only \d+ left|hurry|2026|january|february|march|monday|sunday/i.test(t), "no AI, guarantees, refunds, fake urgency or dates");
+    assert.ok(!/\$\s*\d|price|spots/i.test(t), "no price before launch");
   }
   assert.ok(SUBJECT && !/\{|\}|undefined/.test(TEXT + HTML));
   console.log("ok: waitlist api");
