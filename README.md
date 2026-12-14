@@ -4,7 +4,9 @@ Wyatt Beck's Hockey Lab ([@whockeylab](https://www.instagram.com/whockeylab/)), 
 
 | Path | What |
 |---|---|
-| `/academy` | $48 sales page: offer → VSL → buy → value stack → info → FAQ (Knewave + Barlow, lab green) |
+| `/academy` | Landing page, now a **waitlist**: offer → VSL → email sign-up → value stack → info → FAQ → sign-up (Knewave + Barlow, Wyatt blue) |
+| `/lab` | Free Lab Session; its last screen has the same waitlist sign-up |
+| `/api/waitlist` | Saves the email in Resend (contact property `pca_waitlist` = academy/lab, plus `RESEND_SEGMENT_ID` if set) and sends Wyatt's welcome email to new signups. Env: `RESEND_API_KEY`, `RESEND_FROM`, optional `RESEND_SEGMENT_ID` |
 | `/builder` | **AI Workout Builder**, embedded in Whop as a private app on the Academy (same lab green as the sales page) |
 
 ## AI Workout Builder
@@ -18,7 +20,12 @@ Questions (level, age, where you train, focus, days, session length, optional 30
 ```
 npm test                 # every answer combination through builder/plan.js (8,640)
 python3 serve.py 4310    # local preview: /academy/ and /builder.html (byte ranges for video)
+node test-waitlist.js     # the waitlist API against a fake Resend (also run by npm test)
 ```
+
+## Waitlist mode (now)
+- No price anywhere on `/academy`, `/lab` or the welcome email: the price isn't revealed yet. The value stack lists what's inside plus the waitlist bonus (Wyatt's Warm-up Routine, free when they buy at launch).
+- The VSL is the waitlist cut: `academy/media/promo-waitlist.mp4?v=1` + `promo-waitlist-poster.jpg?v=1`. **The buy-page VSL `promo.mp4?v=3` + `promo-poster.jpg?v=2` is kept untouched**: switch the `<video>` in `academy/index.html` back to it when the buy page returns (along with the Whop checkout buttons, `plan_yQmjWHWCYmrJB`, and the value-stack prices from git history).
 
 ## Before launch
 - Whop checkout link on every `.cta` / `.sticky` in `academy/index.html` (now `#`), Wyatt's VSL in the empty `.frame`.
