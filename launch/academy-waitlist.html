@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0c">
+<title>Puck Control Academy · Hockey Lab</title>
+<meta name="description" content="Join the waitlist for Wyatt Beck's Hockey Lab Puck Control Academy: 4 modules and 15 stickhandling videos (hand speed, puck control, power and movement, advanced handling) plus the Workout Builder. Join the waitlist.">
+<meta property="og:title" content="Puck Control Academy · Hockey Lab">
+<meta property="og:description" content="Play confident with the puck. 4 modules, 15 stickhandling videos from Wyatt Beck's Hockey Lab.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/academy/styles.css">
+</head>
+<body>
+
+<main>
+
+  <!-- first screen: logo, offer, VSL and the waitlist sign-up fit together on a phone (styles.css .hero) -->
+  <div class="hero">
+  <header class="top wrap">
+    <img class="logo" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="66" height="55" alt="Hockey Lab">
+  </header>
+
+  <!-- 1. The offer -->
+  <section class="offer wrap">
+    <h1 class="rise">&ldquo;Play confident<em>with the puck.&rdquo;</em></h1>
+    <p class="sub rise">Quicker hands, eyes up, and moves that hold up when a defender is on you.</p>
+  </section>
+
+  <!-- 2. The VSL -->
+  <section class="vsl wrap rise" aria-label="Wyatt's video">
+    <div class="frame">
+      <!-- vsl.js starts it with sound when the browser allows, otherwise muted with "Tap for sound" -->
+      <!-- waitlist cut of the VSL (no price). When the buy page returns, switch back to promo.mp4?v=3 + promo-poster.jpg?v=2 -->
+      <video data-vsl src="/academy/media/promo-waitlist.mp4?v=1" poster="/academy/media/promo-waitlist-poster.jpg?v=1" playsinline webkit-playsinline preload="metadata"></video>
+      <button class="sound" type="button" data-sound hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>Tap for sound</span></button>
+      <div class="vbar" aria-hidden="true"><i data-vbar></i></div>
+    </div>
+  </section>
+
+  <!-- 3. Join the waitlist (pre-launch). At launch, put back the Whop checkout buttons: plan_yQmjWHWCYmrJB -->
+  <section class="buy wrap rise" id="buy" aria-label="Join the waitlist">
+    <form class="join" data-join action="/api/waitlist" method="post" novalidate>
+      <input type="hidden" name="source" value="academy">
+      <label class="sr" for="join-email-1">Your email</label>
+      <input class="join-email" id="join-email-1" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" required aria-describedby="join-msg-1">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+      <button class="cta" type="submit">Join the waitlist</button>
+      <p class="join-msg" id="join-msg-1" data-join-msg role="alert" hidden></p>
+    </form>
+    <div class="joined" data-joined tabindex="-1" hidden>
+      <p class="joined-title" data-joined-title>You're on the list.</p>
+      <p>Check your inbox for what's inside. Your Warm-up Routine comes free when you buy at launch. Want to start now? <a href="/lab">Run a free Lab Session</a>.</p>
+    </div>
+    <p class="bonus"><b>Free bonus</b> Join the waitlist and get Wyatt's Warm-up Routine free when you buy at launch.</p>
+  </section>
+  </div>
+  <p class="micro buy-micro wrap">Free to join · You'll get an email when it opens</p>
+
+  <!-- What you get: right under the sign-up so it's the first thing after the scroll. Waitlist version: no prices -->
+  <section class="stack wrap" aria-labelledby="stack-h">
+    <p class="eyebrow">What you get</p>
+    <h2 id="stack-h">4&nbsp;modules. <em>One&nbsp;program.</em></h2>
+    <p class="stack-lead">Hand speed, puck control, power and finesse, plus a plan for your week. All in one place, all at home.</p>
+    <ul class="ledger" role="list">
+      <li><i aria-hidden="true"></i><div><b>Hand Speed</b><small>Quicker hands and soft touches at game pace</small></div></li>
+      <li><i aria-hidden="true"></i><div><b>Puck Control</b><small>Full control in tight spaces</small></div></li>
+      <li><i aria-hidden="true"></i><div><b>Power And Movement</b><small>Move the puck with purpose and power</small></div></li>
+      <li><i aria-hidden="true"></i><div><b>Advanced Handling And Finesse</b><small>Creativity, deception and precision</small></div></li>
+      <li><i aria-hidden="true"></i><div><b>Workout Builder</b><small>Your week of at-home stickhandling, planned for you</small></div></li>
+    </ul>
+    <div class="bonus-row">
+      <p class="eyebrow">Waitlist bonus</p>
+      <p class="bonus-title">Wyatt's Warm-up Routine</p>
+      <p class="bonus-desc">The 11 moves he does before every workout and every game, from lunges with a torso twist to squat jumps. Loose hips and wrists mean quicker hands and better edges.</p>
+      <p class="bonus-terms">Join the waitlist and get Wyatt's Warm-up Routine free when you buy at launch.</p>
+    </div>
+  </section>
+
+  <!-- Real messages, the actual screenshots (testimonials-src, cropped, avatars removed): about Wyatt's videos and training, not Academy purchases. Wording untouched, typos included.
+       v6: a floating cluster of the 5 screenshots; each card is a button that opens it large in a lightbox (app.js). -->
+  <section class="block dms" aria-labelledby="dms-h">
+    <div class="wrap dm-head">
+      <h2 id="dms-h">What people have said about <em>Wyatt&rsquo;s drills</em></h2>
+      <p class="dms-sub">Messages players and parents sent Wyatt about his videos and training. Tap one to read it full size.</p>
+    </div>
+    <div class="dm-cluster">
+      <ul class="dm-pile" role="list">
+        <li class="dm-item dm-1"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm1.webp" width="760" height="276" decoding="async" alt="Open screenshot 1 of 5: Instagram message to Wyatt, &ldquo;My boy did make AAA. Thanks to the routine i put together based on youe videos.&rdquo;"></button></span></li>
+        <li class="dm-item dm-2"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm2.webp" width="760" height="588" loading="lazy" decoding="async" alt="Open screenshot 2 of 5: Instagram message to Wyatt, &ldquo;Hey Wyatt, I wanted to start by saying I really love what you&rsquo;ve been putting out for the hockey community&hellip;&rdquo;"></button></span></li>
+        <li class="dm-item dm-3"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm3.webp" width="760" height="553" loading="lazy" decoding="async" alt="Open screenshot 3 of 5: Instagram message to Wyatt, &ldquo;I really appreciate it bro. That means a lot coming from you&hellip;&rdquo;"></button></span></li>
+        <li class="dm-item dm-4"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm5.webp" width="760" height="441" loading="lazy" decoding="async" alt="Open screenshot 4 of 5: Instagram messages to Wyatt, &ldquo;I did your most recent videos routine today it&rsquo;s awesome&rdquo; and &ldquo;I might post about it&rdquo;."></button></span></li>
+        <li class="dm-item dm-5"><span class="dm-float"><button class="dm-card" type="button" aria-haspopup="dialog"><img src="/academy/media/dms/dm4.webp" width="760" height="436" loading="lazy" decoding="async" alt="Open screenshot 5 of 5: Instagram message to Wyatt, &ldquo;Hey Wyatt, I have seen a ton of your reels and I get a lot of inspiration from them&hellip;&rdquo;"></button></span></li>
+      </ul>
+    </div>
+
+    <!-- lightbox: app.js fills the image, runs the grow-from-card animation and handles keys -->
+    <dialog class="dm-lb" aria-label="Message screenshot, full size">
+      <div class="dm-lb-stage">
+        <img class="dm-lb-img" alt="" decoding="async">
+      </div>
+      <div class="dm-lb-bar">
+        <button class="dm-lb-btn dm-lb-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="dm-lb-count" aria-live="polite"></p>
+        <button class="dm-lb-btn dm-lb-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <button class="dm-lb-btn dm-lb-close" type="button" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </dialog>
+  </section>
+
+  <!-- 4. Everything else -->
+  <section class="block wrap">
+    <h2>Sound familiar?</h2>
+    <ul class="rows plain" role="list">
+      <li>You can stickhandle for hours in the garage, but your hands freeze on the ice.</li>
+      <li>You practice alone with no plan, just whatever drills you saw last.</li>
+      <li>Your eyes drop to the puck every time.</li>
+      <li>Your hands don't match your feet on game night.</li>
+    </ul>
+  </section>
+
+  <section class="block wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Press&nbsp;play. Train. <em>Stay&nbsp;consistent.</em></h2>
+    <ol class="rows num" role="list">
+      <li><span>01</span><div><h3>Watch the course tour</h3><p>Wyatt shows you how the program works.</p></div></li>
+      <li><span>02</span><div><h3>Work the modules in order</h3><p>Hand speed, then puck control, power and movement, and advanced handling.</p></div></li>
+      <li><span>03</span><div><h3>Train with Wyatt</h3><p>Every video is a drill, shown at real speed. Follow along at home.</p></div></li>
+      <li><span>04</span><div><h3>Plan your week</h3><p>The Workout Builder lays out your stickhandling days.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="block wrap">
+    <p class="eyebrow">What's inside</p>
+    <h2>Every module. <em>Every video.</em></h2>
+    <ol class="rows mods" role="list">
+      <li><span>01</span><div><h3>Hand Speed</h3><p>Isolated top hand dribble · Two puck switch · Quick touch front dribble</p></div></li>
+      <li><span>02</span><div><h3>Puck Control</h3><p>Circular pushes around an obstacle · Circular toe drags around an obstacle · Figure eights · Five puck weave</p></div></li>
+      <li><span>03</span><div><h3>Power And Movement</h3><p>Wide set dribble · Five puck weave with quick touches · Forehand to backhand quick stick fakes · Backhand to forehand quick stick fakes</p></div></li>
+      <li><span>04</span><div><h3>Advanced Handling And Finesse</h3><p>L drill crossbody toe drag · Circular backhand toe drags around an obstacle · Toe drag and push figure eight · L drill with extra push through</p></div></li>
+    </ol>
+    <p class="note">15 videos plus the course tour. Work them in order, at your own pace, right from your phone.</p>
+  </section>
+
+  <section class="block wrap wyatt">
+    <p class="eyebrow">Your coach</p>
+    <h2>Hey, I'm <em>Wyatt.</em></h2>
+    <p>I play AAA hockey, and most of my hands work happens at home, off the ice. My at-home stickhandling workouts have been watched more than 1.5 million times on Instagram. This is that work, put in order: hand speed, puck control, power and movement, then advanced handling.</p>
+    <!-- [PLACEHOLDER: add Wyatt's playing background and coaching details here once he sends them] -->
+    <p class="sign">Put in the work. Stay consistent.</p>
+  </section>
+
+  <section class="block wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Who is this for?</summary><p>Youth and adult players who practice on their own and want a plan. Start with the course tour, then hand speed.</p></details>
+      <details><summary>Do I need ice time?</summary><p>No. Everything runs at home, off the ice.</p></details>
+      <details><summary>What gear do I need at home?</summary><p>Your stick, a few pucks, something to go around like a cone, and a smooth surface like a pad or tiles. Some drills use 2 or 5 pucks.</p></details>
+      <details><summary>Are your videos sped up?</summary><p>Nope. Real speed. Start slow, get it clean, then add speed.</p></details>
+      <details><summary>Where should I start?</summary><p>Watch the course tour, then open the Workout Builder inside the Academy. Answer a few questions and it plans your week of Wyatt's at-home stickhandling drills.</p></details>
+      <details><summary>When does it open?</summary><p>Join the waitlist and you'll get an email with the link when it opens.</p></details>
+      <details><summary>What's the free bonus?</summary><p>Wyatt's Warm-up Routine: the 11 moves he does before every workout and every game. Join the waitlist and it comes free when you buy the Academy at launch.</p></details>
+      <details><summary>How do I get access?</summary><p>Right after checkout on Whop. Watch on your phone and train any time.</p></details>
+      <details><summary>Can I get a refund?</summary><p>All sales are final.</p></details>
+    </div>
+  </section>
+
+  <section class="final wrap">
+    <h2>Put in the work. <em>See the results.</em></h2>
+    <form class="join" data-join action="/api/waitlist" method="post" novalidate>
+      <input type="hidden" name="source" value="academy">
+      <label class="sr" for="join-email-2">Your email</label>
+      <input class="join-email" id="join-email-2" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" required aria-describedby="join-msg-2">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+      <button class="cta" type="submit">Join the waitlist</button>
+      <p class="join-msg" id="join-msg-2" data-join-msg role="alert" hidden></p>
+    </form>
+    <div class="joined" data-joined tabindex="-1" hidden>
+      <p class="joined-title" data-joined-title>You're on the list.</p>
+      <p>Check your inbox for what's inside. Your Warm-up Routine comes free when you buy at launch. Want to start now? <a href="/lab">Run a free Lab Session</a>.</p>
+    </div>
+    <p class="micro">Free to join · Warm-up Routine free when you buy at launch</p>
+  </section>
+
+</main>
+
+<a class="sticky" href="#buy" data-join-jump aria-hidden="true" tabindex="-1">Join the waitlist</a>
+
+<footer class="wrap">
+  <img src="/logo-300.webp" width="92" height="77" alt="" loading="lazy">
+  <p>© 2026 Wyatt Beck · Hockey Lab · All sales are final</p>
+</footer>
+
+<script src="/academy/inapp.js?v=1"></script>
+<script src="/academy/vsl.js?v=1"></script>
+<script src="/academy/app.js" defer></script>
+<script src="/academy/waitlist.js" defer></script>
+</body>
+</html>

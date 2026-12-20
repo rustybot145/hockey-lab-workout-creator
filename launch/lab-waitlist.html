@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0c">
+<title>Free Lab Session · Hockey Lab</title>
+<meta name="description" content="Pick your level and get a free 3-drill at-home stickhandling workout from Wyatt Beck's Hockey Lab.">
+<meta property="og:title" content="Free Lab Session · Hockey Lab">
+<meta property="og:description" content="Pick your level. Get a 3-drill at-home stickhandling workout.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lab/lab.css?v=7">
+</head>
+<body>
+<main>
+  <!-- 1. pick a level -->
+  <section class="screen pick" data-screen="pick">
+    <img class="mark" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="92" height="77" alt="Hockey Lab">
+    <p class="eyebrow">Free · Lab Session</p>
+    <h1>Pick your level. <em>Get your workout.</em></h1>
+    <p class="lede">3 drills from Wyatt's reels. About 10 minutes, at home.</p>
+    <div class="levels" role="group" aria-label="Your level">
+      <button type="button" data-level="beginner"><b>Beginner</b><span>Learning to handle the puck</span></button>
+      <button type="button" data-level="intermediate"><b>Intermediate</b><span>Comfortable, want quicker hands</span></button>
+      <button type="button" data-level="advanced"><b>Advanced</b><span>Ready for harder drills</span></button>
+    </div>
+    <p class="safe">Train in a clear space and stop if anything hurts.</p>
+  </section>
+
+  <!-- 2. one drill at a time -->
+  <section class="screen drill" data-screen="drill" hidden>
+    <div class="top">
+      <p class="eyebrow" data-count></p>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <video data-video muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <h2 tabindex="-1" data-name></h2>
+    <p class="dose" data-dose></p>
+    <p class="cue" data-cue></p>
+    <div class="nav">
+      <button type="button" class="ghost" data-prev>Back</button>
+      <button type="button" class="go" data-next></button>
+    </div>
+  </section>
+
+  <!-- 3. finisher + next step -->
+  <section class="screen done" data-screen="done" hidden>
+    <p class="finisher"><b>Last thing:</b> end with quick touches until your forearms burn.</p>
+    <div class="next">
+      <p class="eyebrow">Want the full program?</p>
+      <h2 tabindex="-1">That was one <em>Lab Session.</em></h2>
+      <p>Puck Control Academy is the full plan: 4 modules and 15 drills, each one with its video plus the reps and rest. Go in order, or let the Workout Builder plan your day.</p>
+      <form class="join" data-join action="/api/waitlist" method="post" novalidate>
+        <input type="hidden" name="source" value="lab">
+        <label class="sr" for="join-email-lab">Your email</label>
+        <input class="join-email" id="join-email-lab" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" required aria-describedby="join-msg-lab">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="hp_field" tabindex="-1" autocomplete="off"></label></div>
+        <button class="cta" type="submit">Join the waitlist</button>
+        <p class="join-msg" id="join-msg-lab" data-join-msg role="alert" hidden></p>
+      </form>
+      <div class="joined" data-joined tabindex="-1" hidden>
+        <p class="joined-title" data-joined-title>You're on the list.</p>
+        <p>Check your inbox for what's inside. Your Warm-up Routine comes free when you buy at launch. <a href="/academy">See the Academy</a>.</p>
+      </div>
+      <p class="fine bonus"><b>Free bonus</b> Join the waitlist and get Wyatt's Warm-up Routine free when you buy at launch.</p>
+    </div>
+    <div class="nav">
+      <button type="button" class="ghost" data-go="1">Next round</button>
+      <button type="button" class="ghost" data-go="pick">Pick another level</button>
+    </div>
+  </section>
+
+</main>
+<script src="/lab/lab.js?v=5" defer></script>
+<script src="/academy/waitlist.js?v=1" defer></script>
+</body>
+</html>
