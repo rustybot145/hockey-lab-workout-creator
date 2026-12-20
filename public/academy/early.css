@@ -1,0 +1,19 @@
+/* /early: the waitlist-only checkout page. Loads after styles.css and only adds what this page needs. */
+
+/* "Waitlist early access" pill, right side of the header */
+.top { justify-content: space-between; gap: 12px; }
+.vip-pill { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(52, 120, 240, .55); background: rgba(52, 120, 240, .12);
+  font: 600 .8rem/1 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--lab-hi); white-space: nowrap; }
+
+/* the bonus line in the value stack */
+.ledger .ledger-bonus { margin: 6px -12px 0; padding: 13px 12px; border: 1px dashed rgba(52, 120, 240, .55); border-radius: 12px; background: rgba(52, 120, 240, .07); }
+.ledger-bonus small { color: var(--lab-hi); }
+.free-tag { font: 400 1.25rem/1 var(--display); font-style: normal; text-transform: uppercase; color: var(--lab); rotate: -3deg; }
+
+/* the bonus, shown */
+.bonus-show .bonus-lead { color: var(--mute); margin: -10px 0 20px; }
+.moves { list-style: none; counter-reset: m; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.moves li { counter-increment: m; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(238, 242, 236, .03); font-weight: 600; line-height: 1.25; font-size: .95rem; }
+.moves li::before { content: counter(m, decimal-leading-zero); flex: none; font: 600 .85rem/1 var(--label); letter-spacing: .06em; color: var(--tan); }
+@media (max-width: 420px) { .moves { grid-template-columns: 1fr; } }
