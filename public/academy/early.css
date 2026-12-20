@@ -17,3 +17,11 @@
   border: 1px solid var(--line); background: rgba(238, 242, 236, .03); font-weight: 600; line-height: 1.25; font-size: .95rem; }
 .moves li::before { content: counter(m, decimal-leading-zero); flex: none; font: 600 .85rem/1 var(--label); letter-spacing: .06em; color: var(--tan); }
 @media (max-width: 420px) { .moves { grid-template-columns: 1fr; } }
+
+/* Keep the offer and price legible together on phones. */
+.buy .cta, .final .cta { text-align:center; text-wrap:balance; line-height:1.2; font-size:clamp(16px,4.4vw,21px); }
+.cta span, .sticky span { flex-shrink:0; }
+@media(max-width:480px) {
+  .buy .cta, .final .cta { padding:12px; gap:9px; }
+  .sticky { padding:10px; font-size:clamp(14px,4vw,18px); line-height:1.2; text-align:center; text-wrap:balance; }
+}
