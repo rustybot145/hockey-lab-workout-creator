@@ -142,3 +142,13 @@ body.locked { overflow: hidden; }
 .small-line { margin-top: 16px; color: var(--mute); font-size: 1.05rem; }
 .you-line { margin-top: 12px; padding-left: 14px; border-left: 3px solid var(--lab); color: var(--ink); font-size: 1.02rem; }
 .you-line:empty { display: none; }
+
+/* phone tuning: 44px tap targets (Apple's minimum), and on short phones (iPhone SE and smaller)
+   a shorter rink and tighter top spacing so the play and its answers fit with less scrolling */
+.replay { min-height: 44px; padding: 10px 18px; }
+.plain { min-height: 44px; padding: 10px 12px; }
+.check { min-height: 44px; }
+@media (max-height: 700px) {
+  .screen { padding-top: 20px; }
+  .rink { height: clamp(220px, 34svh, 420px); }
+}
