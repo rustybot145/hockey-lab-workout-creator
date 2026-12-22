@@ -8,7 +8,7 @@
 <meta name="description" content="Find out what's holding you back in games in just 60 seconds. An interactive test from Wyatt at Hockey Lab.">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/lab/lab.css?v=7">
-<link rel="stylesheet" href="/lab/quiz.css?v=13">
+<link rel="stylesheet" href="/lab/quiz.css?v=14">
 </head>
 <body>
 <main>
@@ -17,9 +17,9 @@
 
 <!-- 0. hook -->
 <section id="intro" class="screen center">
-<p class="eyebrow">Free · 60 seconds</p>
+<p class="eyebrow">Free · 1 minute</p>
 <h1 class="long">Figure out exactly why you <em>lack confidence in game</em></h1>
-<p class="lede">Find out what's holding you back in games.</p>
+<p class="lede">Answer 5 quick questions. I'll show you your exact problem, and how to fix it.</p>
 <button class="go" id="start">Start →</button>
 <p class="meta">5 questions · 2 plays · no stick needed</p>
 </section>
@@ -35,39 +35,40 @@
 <section id="save" class="screen center" hidden>
 <p class="eyebrow">Your result is ready</p>
 <h2>Where should I <em>send it?</em></h2>
-<p class="lede">I'll email it to you, with a drill.</p>
+<p class="lede">I'll email you your result, plus a drill to do today.</p>
 <form id="save-form" novalidate>
 <label class="sr" for="email">Email</label>
 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email (or a parent's)" required>
 <input class="hp" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="check"><input type="checkbox" id="consent"> I'm 13 or older, or a parent signing up my player.</label>
+<label class="check"><input type="checkbox" id="consent"> I'm 13 or older, or I'm a parent.</label>
 <button class="go" type="submit">Show my result →</button>
 <p class="msg" id="save-msg" role="status" hidden></p>
 </form>
-<button class="plain" id="skip">Skip, just show me</button>
+<button class="plain" id="skip">Skip. Just show me.</button>
 </section>
 
 <!-- 2b. the personalized result -->
 <section id="result" class="screen" hidden>
 <p class="eyebrow">Your result</p>
 <h2 id="r-title"></h2>
-<div class="part lead"><span>Your problem</span><p id="r-problem"></p></div>
+<div class="part lead"><span>Your exact problem</span><p id="r-problem"></p></div>
+<div class="part"><span>Why it happens</span><p id="r-why"></p></div>
 <div class="part"><span>How to fix it</span><p id="r-fix-text"></p></div>
 <div class="part"><span>Next steps</span><ol id="r-steps" class="steps-list">
-<li id="r-cta">Now let's see where you're at.</li>
+<li id="r-cta">Now try 2 real game plays.</li>
 </ol></div>
-<button class="go" id="to-game">Test your game IQ →</button>
+<button class="go" id="to-game">Try the 2 plays →</button>
 </section>
 
 <!-- how the game IQ test works (pops up before play 1) -->
 <div id="howto" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="howto-h">
 <div class="modal-card">
-<p class="eyebrow">Next: the game IQ test</p>
+<p class="eyebrow">Next: 2 game plays</p>
 <h2 id="howto-h">How it <em>works</em></h2>
 <ol class="how">
-<li><b>Watch the play.</b> You'll see the rink from above.</li>
-<li><b>It freezes.</b> Pick what you would do.</li>
-<li><b>Tap Next.</b> See if you got it right.</li>
+<li><b>Watch the play.</b> You see the rink from above.</li>
+<li><b>It stops.</b> Pick what you would do.</li>
+<li><b>Tap Next.</b> See if you were right.</li>
 </ol>
 <div class="legend" aria-label="Key">
 <span><i class="dot you"></i>You</span><span><i class="dot mate"></i>Teammate</span><span><i class="dot d"></i>Defender</span>
@@ -85,10 +86,10 @@
 <div id="p1-ask" class="ask" hidden>
 <h3>What would you do?</h3>
 <div class="answers">
-<button class="ghost" data-read="pass">Pass immediately</button>
+<button class="ghost" data-read="pass">Pass it right away</button>
 <button class="ghost" data-read="around">Skate around the defender</button>
 <button class="ghost" data-read="protect">Protect the puck</button>
-<button class="ghost" data-read="space">Carry it into open space</button>
+<button class="ghost" data-read="space">Skate into the open ice</button>
 </div>
 <button class="go" id="p1-next" hidden>Next →</button>
 </div>
@@ -112,7 +113,7 @@
 <div class="answers">
 <button class="ghost" data-read2="watch">Watch the puck come to my stick</button>
 <button class="ghost" data-read2="look">Look up and find the open ice</button>
-<button class="ghost" data-read2="back">Get ready to pass it right back</button>
+<button class="ghost" data-read2="back">Get ready to pass it back</button>
 <button class="ghost" data-read2="charge">Skate at the defender</button>
 </div>
 <button class="go" id="p2-next" hidden>Next →</button>
@@ -131,9 +132,9 @@
 <section id="bridge" class="screen center" hidden>
 <h2>You can see it. <em>Can you do it?</em></h2>
 <div class="lines">
-<p>On a video, it's easy.</p>
-<p>At full speed, with a defender on you, it's hard.</p>
-<p>That's what a plan is for.</p>
+<p>On a screen, it's easy.</p>
+<p>In a real game, at full speed, with a defender on you, it's hard.</p>
+<p>Knowing what to do is not your problem. Doing it fast, without thinking, is.</p>
 </div>
 <blockquote id="bridge-you" class="pull"></blockquote>
 <button class="go" data-go="fix">So how do I fix it? →</button>
@@ -142,19 +143,28 @@
 <!-- 5. the fix: train every day until it's automatic -->
 <section id="fix" class="screen center" hidden>
 <p class="eyebrow">The fix</p>
-<h2>Train every day. <em>Stay consistent.</em></h2>
-<p class="say">Train every single day, consistently, until you're so good that you don't even have to think about the moves you make.</p>
-<p class="small-line">Not random drills. The same plan, a little harder every week.</p>
+<h2>You need <em>a plan.</em></h2>
+<p class="say">Not more random drills. A plan that tells you exactly what to do every day.</p>
+<p class="small-line">The same moves, a little harder each week, until you don't have to think about them. Then they show up in games.</p>
 <p id="fix-you" class="you-line"></p>
-<button class="go" data-go="built">See how to do that →</button>
+<button class="go" data-go="built">Where do I get a plan? →</button>
 </section>
 
 <!-- 6. hand-off to the live landing page -->
 <section id="built" class="screen center" hidden>
-<h2>I built something <em>for exactly that.</em></h2>
-<p class="say">A training plan that tells you what to do every day, so the moves become automatic.</p>
-<a class="cta" id="to-academy" href="https://www.puckcontrolacademy.com/academy">Show me →</a>
+<p class="eyebrow">From Wyatt</p>
+<h2>Use <em>my plan.</em></h2>
+<p class="say">I play AAA hockey. Most of my hands work happens at home, off the ice. My at-home workouts have over 1.5 million views. The Academy is that work, put in order, day by day.</p>
+<ul class="deal">
+<li>A plan for every day, built around your schedule</li>
+<li>It starts with <b id="built-module">the right module</b>, for your exact problem</li>
+<li>15 of my drills, at real speed</li>
+<li><b>$48. Pay once. Keep it forever.</b></li>
+<li>That's less than 1 hour with a private coach</li>
+</ul>
+<a class="cta" id="to-academy" href="https://www.puckcontrolacademy.com/academy">Get my plan · $48 →</a>
+<p class="meta">One payment · Yours forever · Train any time</p>
 </section>
 </main>
-<script src="/lab/quiz.js?v=15" defer></script>
+<script src="/lab/quiz.js?v=16" defer></script>
 </body></html>

@@ -9,86 +9,90 @@ const el = (id) => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const QUESTIONS = [
-  { q: "You get the puck and a defender starts coming toward you. What's your first thought?", a: [
-    ["I need to get rid of this puck.", { rush: 2 }],
-    ["What move should I make?", { freeze: 2 }],
-    ["I hope I don't lose it.", { eyes: 2 }],
-    ["I know exactly what to do.", { speed: 2 }],
+  { q: "You have the puck. A defender skates at you. What do you think first?", a: [
+    ["Get rid of it, fast.", { rush: 2 }],
+    ["What move do I do?", { freeze: 2 }],
+    ["Please don't lose it.", { eyes: 2 }],
+    ["I know what to do.", { speed: 2 }],
   ] },
   { q: "Do you play better in practice than in games?", a: [
     ["Way better.", { rush: 1, freeze: 1 }],
     ["A little better.", { rush: 0.5, eyes: 0.5 }],
     ["About the same.", { speed: 1 }],
   ] },
-  { q: "What happens after you turn the puck over?", a: [
+  { q: "The other team steals the puck from you. What do you do next?", a: [
     ["I stop asking for the puck.", { freeze: 1, eyes: 0.5 }],
-    ["I play it safe for the rest of the game.", { rush: 1 }],
-    ["I keep thinking about my mistake.", { freeze: 1 }],
-    ["I move on.", { speed: 1 }],
+    ["I play it safe the rest of the game.", { rush: 1 }],
+    ["I keep thinking about it.", { freeze: 1 }],
+    ["I forget it and keep going.", { speed: 1 }],
   ] },
-  { q: "How often do you see an opportunity to make a play but hesitate?", a: [
+  { q: "How often do you see a play, but wait too long to make it?", a: [
     ["Almost every shift.", { freeze: 1.5 }],
     ["A few times a game.", { freeze: 0.5, rush: 0.5 }],
     ["Once in a while.", { eyes: 0.5 }],
-    ["Hardly ever.", { speed: 1 }],
+    ["Almost never.", { speed: 1 }],
   ] },
-  { q: "When you train at home, how do you know what to work on?", a: [
-    ["I find random drills on Instagram.", {}],
+  { q: "When you train at home, how do you pick what to work on?", a: [
+    ["I find random drills online.", {}],
     ["I do the same drills every day.", {}],
     ["I don't really train at home.", {}],
-    ["I follow a structured plan.", {}],
+    ["I follow a plan.", {}],
   ] },
 ];
 
 const RESULTS = {
-  rush: { title: "You're rushing under pressure.", fix: "Puck control", module: "Puck Control",
-    problem: "When a defender comes at you, you panic and get rid of the puck too fast. You pass before you look, so you miss the open teammate and the open ice. It isn't that you're slow. The puck just doesn't feel safe on your stick yet, so you want it gone.",
-    how: "Make the puck feel safe. Do the same control work every day until calm hands are automatic. Then you can hold it one more second, and that second is when the play opens up.",
-    steps: ["Every day, keep the puck out in front of you, not at your feet.", "With a defender coming, count \u201Cone\u201D before you move it."],
+  rush: { title: "You rush with the puck.", fix: "Puck control", module: "Puck Control",
+    problem: "When a defender comes at you, you panic. You get rid of the puck too fast. You pass before you look, so you miss the open player.",
+    why: "The puck doesn't feel safe on your stick yet. So you want it gone.",
+    how: "Train puck control every day, with a plan. When the puck feels safe, you can hold it one more second. That second is when the play opens up.",
+    steps: ["Keep the puck out in front of you, not at your feet.", "When a defender comes, count \u201Cone\u201D before you move the puck."],
     bridge: "puck control" },
-  eyes: { title: "You're watching the puck, not the play.", fix: "Puck awareness", module: "Hand Speed",
-    problem: "You look down to check the puck is still there. While your eyes are down, you can't see your teammates, the open ice or the defender coming. When you look up, the play is gone. Your hands don't trust themselves yet, so your eyes have to help them.",
-    how: "Train your hands a little every day until they feel the puck without looking. Then your eyes are free to watch the play.",
-    steps: ["Stickhandle every day with your eyes on a spot at eye level.", "Feel the puck with your bottom hand."],
-    bridge: "puck awareness" },
-  freeze: { title: "You're freezing with the puck.", fix: "Decision-making", module: "Advanced Handling and Finesse",
-    problem: "You get the puck and stop to think: pass, shoot or which move? That one second is all the defender needs. You have the moves. You just haven't practiced picking one fast, so in a game you wait, and the chance is gone.",
-    how: "Practice the same moves every day until you don't have to think about them. And decide what you'll do before the puck gets to you.",
-    steps: ["Pick one move and do it at full speed, every day.", "Look up and decide before the puck reaches you."],
-    bridge: "decision-making" },
-  speed: { title: "You lose the puck when your feet move.", fix: "Control at speed", module: "Power and Movement",
-    problem: "Standing still, your hands are good. But in a game you're always moving. When your feet go, your touches get big, the puck drifts away and you lose it right when it matters. Your hands and feet haven't learned to work together yet.",
-    how: "Train your feet and hands together, a little every day, so the puck stays close while you skate.",
-    steps: ["Every day, do drills where your feet move while you handle the puck.", "Keep the puck in the same spot in front of you."],
-    bridge: "control at speed" },
+  eyes: { title: "You watch the puck, not the play.", fix: "Puck awareness", module: "Hand Speed",
+    problem: "You look down to check the puck. While you look down, you can't see your teammates or the open ice. When you look up, the play is gone.",
+    why: "Your hands don't trust themselves yet. So your eyes have to help them.",
+    how: "Train your hands every day, with a plan, until you can feel the puck without looking. Then your eyes are free to see the play.",
+    steps: ["Stickhandle with your eyes on one spot on the wall.", "Feel the puck with your bottom hand."],
+    bridge: "hands you can trust without looking" },
+  freeze: { title: "You freeze with the puck.", fix: "Decision-making", module: "Advanced Handling and Finesse",
+    problem: "You get the puck and stop to think. Pass? Shoot? Which move? That one second is all the defender needs. Then the chance is gone.",
+    why: "You know the moves. You just haven't done them enough to do them without thinking.",
+    how: "Do the same moves every day, with a plan, until they happen on their own. Then pick your move before the puck gets to you.",
+    steps: ["Pick one move. Do it at full speed, every day.", "Look up and decide before the puck gets to you."],
+    bridge: "moves you can do without thinking" },
+  speed: { title: "You lose the puck when you skate.", fix: "Control at speed", module: "Power and Movement",
+    problem: "Standing still, your hands are good. But in a game, you're always moving. When your feet move, your touches get big. The puck slides away right when it matters.",
+    why: "Your hands and feet haven't learned to work together yet.",
+    how: "Train your hands and feet together every day, with a plan, so the puck stays close while you skate.",
+    steps: ["Do drills where your feet move while you handle the puck.", "Keep the puck in the same spot in front of you."],
+    bridge: "hands and feet that work together" },
 };
 
 // What they told us (questions 2-4), opening their problem paragraph
 const TOLD = [
   ["you play way better in practice than in games", "you play a little better in practice than in games", "you play about the same in practice and games"],
-  ["after a turnover you stop asking for the puck", "after a turnover you play it safe the rest of the game", "after a turnover you keep thinking about your mistake", "after a turnover you move on"],
-  ["you see a play but wait almost every shift", "you see a play but wait a few times a game", "you wait on a play once in a while", "you hardly ever wait on a play"],
+  ["when you lose the puck, you stop asking for it", "when you lose the puck, you play it safe the rest of the game", "when you lose the puck, you keep thinking about it", "when you lose the puck, you forget it and keep going"],
+  ["you wait too long on a play almost every shift", "you wait too long on a play a few times a game", "you wait too long on a play once in a while", "you almost never wait too long"],
 ];
 
 // How they train now (question 5), shown on the "how do I fix it" screen
 const TRAIN = [
-  "You told me you find random drills on Instagram. Random drills don't build on each other.",
-  "You told me you do the same drills every day. Good habit. They just need to get harder as you do.",
-  "You told me you don't really train at home yet. That's the easiest place to start.",
-  "You already follow a plan. Make sure it's built for this.",
+  "You told me you find random drills online. Random drills don't build on each other. That's why you're stuck.",
+  "You told me you do the same drills every day. Good habit. But they have to get harder each week, or you stop getting better.",
+  "You told me you don't really train at home yet. Good news: that's the easiest place to start.",
+  "You told me you follow a plan. Good. Make sure it trains your exact problem.",
 ];
 
 // Play 2: same idea (the read is "look")
 const READS2 = {
-  look: "Right. Look up first. The right side was wide open.",
-  watch: "Not quite. Eyes on the puck means you miss the open ice on the right.",
-  back: "Not quite. Find the open ice first. It was on the right.",
-  charge: "Not quite. That's where the defenders are. The open ice was on the right.",
+  look: "Right! Look up first. The right side was wide open.",
+  watch: "Not quite. If you watch the puck, you miss the open ice. It was on the right.",
+  back: "Not quite. Look for open ice first. It was on the right.",
+  charge: "Not quite. That's where the defenders were. The open ice was on the right.",
 };
 
 // Play 1: one sentence, right or wrong and why (the read is "space")
 const READS = {
-  space: "Right. The left side was wide open, so you carry it there.",
+  space: "Right! The left side was wide open. So you skate there.",
   pass: "Not quite. Your teammate was covered. The open ice was on the left.",
   around: "Not quite. The defender was right there. The open ice was on the left.",
   protect: "Not quite. That stops the play. The open ice was on the left.",
@@ -159,11 +163,14 @@ function score() {
 function fill() {
   const r = RESULTS[key], t = [TOLD[0][picks[1]], TOLD[1][picks[2]], TOLD[2][picks[3]]];
   el("r-title").textContent = r.title;
-  el("r-problem").textContent = "You told me " + t[0] + ", " + t[1] + ", and " + t[2] + ". " + r.problem;
+  const cap = (x) => x[0].toUpperCase() + x.slice(1) + ".";
+  el("r-problem").textContent = "You told me: " + t.map(cap).join(" ") + " Here's what that means. " + r.problem;
+  el("r-why").textContent = r.why;
   el("r-fix-text").textContent = r.how;
+  el("built-module").textContent = r.module;
   el("r-steps").replaceChildren(...r.steps.map((x) => Object.assign(document.createElement("li"), { textContent: x })), el("r-cta"));
   el("fix-you").textContent = TRAIN[picks[4]] ?? "";
-  el("bridge-you").replaceChildren("\u201CFor you, that's ", Object.assign(document.createElement("strong"), { textContent: r.bridge }), ".\u201D");
+  el("bridge-you").replaceChildren("You need ", Object.assign(document.createElement("strong"), { textContent: r.bridge }), ".");
 }
 
 // ---------- the rink: a top-down whiteboard play, attacking up the screen ----------
@@ -300,7 +307,7 @@ el("save-form").addEventListener("submit", async (e) => {
   const email = el("email").value.trim();
   msg.hidden = false;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Check that email and try again."; return; }
-  if (!el("consent").checked) { msg.textContent = "Tick the box first. Under 13? Have a parent use their email."; return; }
+  if (!el("consent").checked) { msg.textContent = "Check the box first. Under 13? Ask a parent to use their email."; return; }
   button.disabled = true; msg.textContent = "Saving…";
   try {
     const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
