@@ -4,65 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0c">
-<title>Free Lab Session · Hockey Lab</title>
-<meta name="description" content="Pick your level and get a free 3-drill at-home stickhandling workout from Wyatt Beck's Hockey Lab.">
-<meta property="og:title" content="Free Lab Session · Hockey Lab">
-<meta property="og:description" content="Pick your level. Get a 3-drill at-home stickhandling workout.">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/lab/lab.css?v=5">
+<title>Figure out exactly why you lack confidence in game · Hockey Lab</title>
+<meta name="description" content="Find out what's holding you back in games in just 60 seconds. An interactive test from Wyatt at Hockey Lab.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/lab/lab.css?v=7">
+<link rel="stylesheet" href="/lab/quiz.css?v=12">
 </head>
 <body>
 <main>
-  <!-- 1. pick a level -->
-  <section class="screen pick" data-screen="pick">
-    <img class="mark" src="/logo-300.webp" srcset="/logo-300.webp 1x, /logo-450.webp 2x" width="92" height="77" alt="Hockey Lab">
-    <p class="eyebrow">Free · Lab Session</p>
-    <h1>Pick your level. <em>Get your workout.</em></h1>
-    <p class="lede">3 drills from Wyatt's reels. About 10 minutes, at home.</p>
-    <div class="levels" role="group" aria-label="Your level">
-      <button type="button" data-level="beginner"><b>Beginner</b><span>Learning to handle the puck</span></button>
-      <button type="button" data-level="intermediate"><b>Intermediate</b><span>Comfortable, want quicker hands</span></button>
-      <button type="button" data-level="advanced"><b>Advanced</b><span>Ready for harder drills</span></button>
-    </div>
-    <p class="safe">Train in a clear space and stop if anything hurts.</p>
-  </section>
+<header class="bar"><img src="/logo-300.webp" alt="Hockey Lab" width="56" height="47"><span id="bar-label">Confidence test</span></header>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
-  <!-- 2. one drill at a time -->
-  <section class="screen drill" data-screen="drill" hidden>
-    <div class="top">
-      <p class="eyebrow" data-count></p>
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
-    <video data-video muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <h2 tabindex="-1" data-name></h2>
-    <p class="dose" data-dose></p>
-    <p class="cue" data-cue></p>
-    <div class="nav">
-      <button type="button" class="ghost" data-prev>Back</button>
-      <button type="button" class="go" data-next></button>
-    </div>
-  </section>
+<!-- 0. hook -->
+<section id="intro" class="screen center">
+<p class="eyebrow">Free · 60 seconds</p>
+<h1 class="long">Figure out exactly why you <em>lack confidence in game</em></h1>
+<p class="lede">Find out what's holding you back in games.</p>
+<button class="go" id="start">Start →</button>
+<p class="meta">5 questions · 2 plays · no stick needed</p>
+</section>
 
-  <!-- 3. finisher + next step -->
-  <section class="screen done" data-screen="done" hidden>
-    <p class="finisher"><b>Last thing:</b> end with quick touches until your forearms burn.</p>
-    <div class="next">
-      <p class="eyebrow">Want the full program?</p>
-      <h2 tabindex="-1">That was one <em>Lab Session.</em></h2>
-      <p>Puck Control Academy is the full plan: 4 modules and 15 drills, each one with its video plus the reps and rest. Go in order, or let the Workout Builder plan your day.</p>
-      <a class="cta" href="/academy">See the Academy <span>$48</span></a>
-      <p class="fine">One payment. Yours to keep.</p>
-    </div>
-    <div class="nav">
-      <button type="button" class="ghost" data-go="1">Next round</button>
-      <button type="button" class="ghost" data-go="pick">Pick another level</button>
-    </div>
-  </section>
+<!-- 1. five questions (built by quiz.js) -->
+<section id="quiz" class="screen" hidden>
+<h2 id="q-text" class="question"></h2>
+<div class="answers" id="q-answers"></div>
+<button class="plain" id="q-back">← Back</button>
+</section>
 
+<!-- 2a. save the result -->
+<section id="save" class="screen center" hidden>
+<p class="eyebrow">Your result is ready</p>
+<h2>Where should I <em>send it?</em></h2>
+<p class="lede">I'll email it to you, with a drill.</p>
+<form id="save-form" novalidate>
+<label class="sr" for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email (or a parent's)" required>
+<input class="hp" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="check"><input type="checkbox" id="consent"> I'm 13 or older, or a parent signing up my player.</label>
+<button class="go" type="submit">Show my result →</button>
+<p class="msg" id="save-msg" role="status" hidden></p>
+</form>
+<button class="plain" id="skip">Skip, just show me</button>
+</section>
+
+<!-- 2b. the personalized result -->
+<section id="result" class="screen" hidden>
+<p class="eyebrow">Your result</p>
+<h2 id="r-title"></h2>
+<div class="part lead"><span>Your problem</span><p id="r-problem"></p></div>
+<div class="part"><span>How to fix it</span><p id="r-fix-text"></p></div>
+<div class="part"><span>Next steps</span><ol id="r-steps" class="steps-list">
+<li id="r-cta">Now let's see where you're at.</li>
+</ol></div>
+<button class="go" id="to-game">Test your game IQ →</button>
+</section>
+
+<!-- how the game IQ test works (pops up before play 1) -->
+<div id="howto" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="howto-h">
+<div class="modal-card">
+<p class="eyebrow">Next: the game IQ test</p>
+<h2 id="howto-h">How it <em>works</em></h2>
+<ol class="how">
+<li><b>Watch the play.</b> You'll see the rink from above.</li>
+<li><b>It freezes.</b> Pick what you would do.</li>
+<li><b>Tap Next.</b> See if you got it right.</li>
+</ol>
+<div class="legend" aria-label="Key">
+<span><i class="dot you"></i>You</span><span><i class="dot mate"></i>Teammate</span><span><i class="dot d"></i>Defender</span>
+</div>
+<button class="go" id="howto-go">Start →</button>
+<p class="meta">2 plays · about 1 minute</p>
+</div>
+</div>
+
+<!-- 3. play 1: watch, freeze, pick, Next, then one box: right or wrong and why -->
+<section id="play1" class="screen" data-sheet hidden>
+<h2>You have <em>the puck.</em></h2>
+<div class="rinkbox"><svg id="rink1" class="rink" viewBox="0 0 300 452" role="img" aria-label="Top-down rink: you carry the puck up the middle, a defender closes from the right, your teammate on the right wing is covered, the left side is empty"></svg></div>
+<button class="replay" id="replay1" hidden>↻ Watch again</button>
+<div id="p1-ask" class="ask" hidden>
+<h3>What would you do?</h3>
+<div class="answers">
+<button class="ghost" data-read="pass">Pass immediately</button>
+<button class="ghost" data-read="around">Skate around the defender</button>
+<button class="ghost" data-read="protect">Protect the puck</button>
+<button class="ghost" data-read="space">Carry it into open space</button>
+</div>
+<button class="go" id="p1-next" hidden>Next →</button>
+</div>
+</section>
+
+<section id="breakdown" class="screen" data-sheet hidden>
+<h2 id="b-head"></h2>
+<div class="rinkbox"><svg id="rink1b" class="rink" viewBox="0 0 300 452" role="img" aria-label="The same play replayed with arrows: open space on the left, the pass to the right is covered, going around the defender runs into him"></svg></div>
+<button class="replay" id="replay1b" hidden>↻ Replay</button>
+<p id="b-why" class="verdict"></p>
+<button class="go" data-go="play2">Next play →</button>
+</section>
+
+<!-- 3c. play 2: same quiz format; the answer is not shown (Wyatt's video goes here later) -->
+<section id="play2" class="screen" data-sheet hidden>
+<h2>The pass is <em>coming to you.</em></h2>
+<div class="rinkbox"><svg id="rink2" class="rink" viewBox="0 0 300 452" role="img" aria-label="Top-down rink: your teammate passes to you on the left, two defenders are on the left and in the middle, the right side is open"></svg></div>
+<button class="replay" id="replay2" hidden>↻ Watch again</button>
+<div id="p2-ask" class="ask" hidden>
+<h3>What do you do first?</h3>
+<div class="answers">
+<button class="ghost" data-read2="watch">Watch the puck come to my stick</button>
+<button class="ghost" data-read2="look">Look up and find the open ice</button>
+<button class="ghost" data-read2="back">Get ready to pass it right back</button>
+<button class="ghost" data-read2="charge">Skate at the defender</button>
+</div>
+<button class="go" id="p2-next" hidden>Next →</button>
+</div>
+</section>
+
+<section id="breakdown2" class="screen" data-sheet hidden>
+<h2 id="b2-head"></h2>
+<div class="rinkbox"><svg id="rink2b" class="rink" viewBox="0 0 300 452" role="img" aria-label="The same play replayed with arrows: both defenders are on your side, the open ice is to the right"></svg></div>
+<button class="replay" id="replay2b" hidden>↻ Replay</button>
+<p id="b2-why" class="verdict"></p>
+<button class="go" data-go="bridge">Next →</button>
+</section>
+
+<!-- 4. the bridge, then the live landing page -->
+<section id="bridge" class="screen center" hidden>
+<h2>You can see it. <em>Can you do it?</em></h2>
+<div class="lines">
+<p>On a video, it's easy.</p>
+<p>At full speed, with a defender on you, it's hard.</p>
+<p>That's what a plan is for.</p>
+</div>
+<blockquote id="bridge-you" class="pull"></blockquote>
+<button class="go" data-go="fix">So how do I fix it? →</button>
+</section>
+
+<!-- 5. the fix: train every day until it's automatic -->
+<section id="fix" class="screen center" hidden>
+<p class="eyebrow">The fix</p>
+<h2>Train every day. <em>Stay consistent.</em></h2>
+<p class="say">Train every single day, consistently, until you're so good that you don't even have to think about the moves you make.</p>
+<p class="small-line">Not random drills. The same plan, a little harder every week.</p>
+<p id="fix-you" class="you-line"></p>
+<button class="go" data-go="built">See how to do that →</button>
+</section>
+
+<!-- 6. hand-off to the live landing page -->
+<section id="built" class="screen center" hidden>
+<h2>I built something <em>for exactly that.</em></h2>
+<p class="say">A training plan that tells you what to do every day, so the moves become automatic.</p>
+<a class="cta" id="to-academy" href="https://www.puckcontrolacademy.com/academy">Show me →</a>
+</section>
 </main>
-<script src="/lab/lab.js?v=5" defer></script>
-</body>
-</html>
+<script src="/lab/quiz.js?v=15" defer></script>
+</body></html>
