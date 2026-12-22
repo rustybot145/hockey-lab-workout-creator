@@ -153,7 +153,6 @@ function fill() {
   el("r-problem").textContent = "You told me: " + t.map(cap).join(" ") + " Here's what that means. " + r.problem;
   el("r-why").textContent = r.why;
   el("r-fix-text").textContent = r.how;
-  el("built-module").textContent = r.module;
   el("r-game").textContent = r.game;
   el("r-drill-name").textContent = r.drillName;
   const li = (x) => Object.assign(document.createElement("li"), { textContent: x });

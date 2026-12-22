@@ -180,3 +180,10 @@ body.locked { overflow: hidden; }
 .choice .who { margin: 0 0 12px; font-size: 1.02rem; line-height: 1.45; color: var(--ink); }
 .choice.yes strong { color: var(--ink); }
 #fix .cta { margin-top: 24px; }
+
+/* open hook at the end of each screen after the quiz: a question that the next screen answers */
+.hook { margin-top: 28px; font: 600 1.2rem/1.4 var(--body); color: var(--ink); }
+.hook em { font-style: normal; color: var(--lab-hi); }
+#result .hook { text-align: center; }
+.hook + .go, .hook + .cta { margin-top: 14px; }
+#bridge .you-line { margin-top: 16px; text-align: left; }
