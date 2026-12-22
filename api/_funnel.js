@@ -35,20 +35,46 @@ const RESULT = {
     game: "In practice you handle the puck standing still. In a game you're always moving. The fix is training your feet and hands together, so control doesn't disappear at speed." },
 };
 
+// The result exactly as the free test shows it (copied from public/lab/quiz.js RESULTS: keep the two in step).
+const SCREEN = {
+  rush: { title: "You're rushing under pressure.", fix: "Puck control", module: "Puck Control",
+    problem: "When a defender comes at you, you panic and get rid of the puck too fast. You pass before you look, so you miss the open teammate and the open ice. It isn't that you're slow. The puck just doesn't feel safe on your stick yet, so you want it gone.",
+    how: "Make the puck feel safe. Do the same control work every day until calm hands are automatic. Then you can hold it one more second, and that second is when the play opens up.",
+    steps: ["Every day, keep the puck out in front of you, not at your feet.", "With a defender coming, count \u201Cone\u201D before you move it."],
+    bridge: "puck control" },
+  eyes: { title: "You're watching the puck, not the play.", fix: "Puck awareness", module: "Hand Speed",
+    problem: "You look down to check the puck is still there. While your eyes are down, you can't see your teammates, the open ice or the defender coming. When you look up, the play is gone. Your hands don't trust themselves yet, so your eyes have to help them.",
+    how: "Train your hands a little every day until they feel the puck without looking. Then your eyes are free to watch the play.",
+    steps: ["Stickhandle every day with your eyes on a spot at eye level.", "Feel the puck with your bottom hand."],
+    bridge: "puck awareness" },
+  freeze: { title: "You're freezing with the puck.", fix: "Decision-making", module: "Advanced Handling and Finesse",
+    problem: "You get the puck and stop to think: pass, shoot or which move? That one second is all the defender needs. You have the moves. You just haven't practiced picking one fast, so in a game you wait, and the chance is gone.",
+    how: "Practice the same moves every day until you don't have to think about them. And decide what you'll do before the puck gets to you.",
+    steps: ["Pick one move and do it at full speed, every day.", "Look up and decide before the puck reaches you."],
+    bridge: "decision-making" },
+  speed: { title: "You lose the puck when your feet move.", fix: "Control at speed", module: "Power and Movement",
+    problem: "Standing still, your hands are good. But in a game you're always moving. When your feet go, your touches get big, the puck drifts away and you lose it right when it matters. Your hands and feet haven't learned to work together yet.",
+    how: "Train your feet and hands together, a little every day, so the puck stays close while you skate.",
+    steps: ["Every day, do drills where your feet move while you handle the puck.", "Keep the puck in the same spot in front of you."],
+    bridge: "control at speed" },
+};
+
 // ---------- copy (drafts) ----------
 // Each email answers one question a player has at that point, for their own result. Short, plain, "Stay consistent".
 // Facts only from /academy, course.json, the Builder and the DMs already on /academy. No results promised, no fake urgency.
 function leadEmail(step, c) {
-  const r = RESULT[c.result] || RESULT.eyes;
+  const r = RESULT[c.result] || RESULT.eyes, s = SCREEN[c.result] || SCREEN.eyes;
   const lab = SITE + "/lab", reel = "https://www.instagram.com/reel/" + r.reel + "/";
   const E = [
-    { subject: "Your result and a drill for your next practice", lines: [
-      `Hey, Wyatt here from Hockey Lab.`,
-      `Your result: you're ${r.title}. What you need to work on is ${r.fix}.`,
-      `You already learned to look for open space before you get the puck. Seeing it is step one. Making the play at speed takes reps.`,
-      `So here's your drill for the next time you have your stick. ${r.drill}`,
-      `Want the full plan? The Academy starts you on ${r.module} and the Workout Builder plans your next 4 weeks. $48, pay once.`,
-    ], cta: ["Build my training plan · $48", ACADEMY], alt: ["Watch the drill", reel] },
+    { subject: "Your confidence test result (and a drill)", lines: [
+      `Hey, Wyatt here from Hockey Lab. Here's your result from the confidence test, so you have it.`,
+      `Your result: ${s.title}`,
+      `What's going on: ${s.problem}`,
+      `How to fix it: ${s.how}`,
+      `Your next steps: 1) ${s.steps[0]} 2) ${s.steps[1]}`,
+      `Your drill for the next time you have your stick: ${r.drill}`,
+      `Want the full plan? The Academy starts you on ${r.module} and the Workout Builder plans your next 4 weeks. Train every day. Stay consistent.`,
+    ], cta: ["See the full plan", SITE + "/academy"], alt: ["Watch the drill", reel] },
     { subject: "Why you play better in practice than games", lines: [
       `A lot of players told me they play better in practice than in games. Here's why.`,
       r.game,
