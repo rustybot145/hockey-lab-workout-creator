@@ -187,3 +187,28 @@ body.locked { overflow: hidden; }
 #result .hook { text-align: center; }
 .hook + .go, .hook + .cta { margin-top: 14px; }
 #bridge .you-line { margin-top: 16px; text-align: left; }
+
+/* 2 ways: option 1 fades back (what they do now), option 2 is lit up (the way out) */
+#fix .choice.no { opacity: .72; transform: scale(.97); transform-origin: top center; }
+#fix .choice.yes { position: relative; margin-top: 22px; padding: 24px 18px 18px; border: 2px solid var(--lab);
+  background: linear-gradient(180deg, rgba(52, 120, 240, .2), rgba(52, 120, 240, .06)); box-shadow: 0 14px 40px rgba(52, 120, 240, .28); }
+#fix .choice.yes b { font-size: 1.4rem; }
+#fix .choice.yes ul { gap: 12px; }
+#fix .choice.yes li { line-height: 1.4; }
+#fix .choice.yes li strong { display: block; color: #fff; }
+.badge { position: absolute; top: -12px; left: 16px; padding: 5px 10px; border-radius: 999px; background: var(--lab); color: #fff;
+  font: 700 .85rem/1 var(--label); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(52, 120, 240, .45); }
+.proof { position: relative; margin: 20px 0 0; padding: 22px 20px 18px 22px; border-radius: 14px; border-left: 4px solid var(--lab-hi);
+  background: rgba(255, 255, 255, .06); }
+.proof p { position: relative; font: 600 1.15rem/1.45 var(--body); font-style: italic; color: #fff; }
+.proof p::before, .proof p::after { font: 400 2.6rem/0 var(--display); color: var(--lab-hi); }
+.proof p::before { content: "\201C"; margin-right: 4px; vertical-align: -.55em; }
+.proof p::after { content: "\201D"; margin-left: 4px; vertical-align: -.55em; }
+/* the quote slides in after the benefits, then floats gently */
+#fix.enter .proof { animation: quote-in .7s var(--ease) .9s both, float 4s ease-in-out 1.8s infinite; }
+@keyframes quote-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes float { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { #fix.enter .proof { animation: none; } }
+.cta.glow { box-shadow: 0 0 0 0 rgba(52, 120, 240, .6), 0 14px 34px rgba(52, 120, 240, .45); animation: glow 2.4s ease-in-out 1s infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(52, 120, 240, 0), 0 14px 34px rgba(52, 120, 240, .45); } }
+@media (prefers-reduced-motion: reduce) { .cta.glow { animation: none; } }

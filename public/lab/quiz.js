@@ -159,6 +159,7 @@ function fill() {
   el("r-drill").replaceChildren(...r.drill.map(li));
   el("r-steps").replaceChildren(...r.steps.map(li));
   el("fix-you").textContent = TRAIN[picks[4]] ?? "";
+  el("fix-for").textContent = "Your fix: " + r.title.replace(/^You /, "you ").replace(/\.$/, "");
   el("bridge-you").replaceChildren("You need ", Object.assign(document.createElement("strong"), { textContent: r.bridge }), ".");
 }
 
