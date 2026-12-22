@@ -307,7 +307,7 @@ el("save-form").addEventListener("submit", async (e) => {
   const email = el("email").value.trim();
   msg.hidden = false;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Check that email and try again."; return; }
-  if (!el("consent").checked) { msg.textContent = "Check the box first. Under 13? Ask a parent to use their email."; return; }
+  if (!el("consent").checked) { msg.textContent = "Check the box first, so I can email you. Under 13? Ask a parent to use their email."; return; }
   button.disabled = true; msg.textContent = "Saving…";
   try {
     const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
