@@ -78,8 +78,8 @@ function leadEmail(step, c) {
       `How to fix it: ${s.how}`,
       `Your next steps: 1) ${s.steps[0]} 2) ${s.steps[1]}`,
       `A drill to do today: ${r.drill}`,
-      `The fix is a plan, not random drills. The Academy is my plan, day by day. It starts you on ${r.module}, for your exact problem. It's $48. You pay once and keep it forever. That's less than 1 hour with a private coach.`,
-    ], cta: ["Get my plan · $48", SITE + "/academy"], alt: ["Watch the drill", reel] },
+      `There are 2 ways to fix it. 1) Build your own plan and guess what to do each day. Guessing is how you got stuck. 2) Use my plan. It's the plan I train with myself, laid out day by day, and it starts you on ${r.module}, for your exact problem. It's a one-time fee, you keep it forever, and it costs less than 1 hour with a private coach.`,
+    ], cta: ["Show me the plan", SITE + "/academy"], alt: ["Watch the drill", reel] },
     { subject: "Why you play better in practice than games", lines: [
       `A lot of players told me they play better in practice than in games. Here's why.`,
       r.game,

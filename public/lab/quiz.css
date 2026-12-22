@@ -159,3 +159,16 @@ body.locked { overflow: hidden; }
 .deal li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--lab); color: #fff; font: 700 .8rem/22px var(--body); text-align: center; }
 .deal b { color: var(--ink); }
 #built .meta { margin-top: 12px; }
+
+/* "There are 2 ways": guessing vs Wyatt's plan */
+.choice { margin-top: 16px; padding: 16px 18px; text-align: left; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg-2); }
+.choice b { display: block; font: 400 1.25rem/1.15 var(--display); text-transform: uppercase; margin-bottom: 8px; }
+.choice ul { list-style: none; display: grid; gap: 6px; }
+.choice li { position: relative; padding-left: 28px; font-size: 1.05rem; line-height: 1.4; }
+.choice.no b, .choice.no li { color: var(--mute); }
+.choice.no li::before { content: "✕"; position: absolute; left: 2px; color: #ff8a7a; font-weight: 700; }
+.choice.yes { border-color: var(--lab); background: rgba(52, 120, 240, .1); }
+.choice.yes b { color: var(--lab-hi); }
+.choice.yes li { color: var(--ink); }
+.choice.yes li::before { content: "✓"; position: absolute; left: 2px; color: var(--lab-hi); font-weight: 700; }
+#fix .you-line { margin-top: 20px; text-align: left; }

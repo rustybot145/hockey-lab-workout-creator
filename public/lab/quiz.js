@@ -1,7 +1,7 @@
 // Free product: "Figure out exactly why you lack confidence in game"
 // Flow: 5 questions -> email to save the result -> one of 4 results -> game situation 1 (watch, freeze, pick a play)
 // -> Wyatt's breakdown (replay with the options drawn on + one rule) -> game situation 2 (apply the rule: tap the open
-// space before the pass arrives) -> "you can see it, can you make it?" -> real messages to Wyatt -> $48 Academy.
+// space before the pass arrives) -> "you can see it, can you make it?" -> "2 ways" -> Wyatt's plan -> /academy (the price shows there, never in the test).
 // Everything happens on the phone; the physical drill for their result goes out by email (api/_funnel.js).
 // The 4 results are coaching recommendations from the answers, not scores. The plays are drawn top-down (a coach's
 // whiteboard), not real footage. ALL COPY IS A DRAFT IN WYATT'S NAME (needs his OK).
