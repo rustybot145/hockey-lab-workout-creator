@@ -1,22 +1,27 @@
-// Runs every answer and every week through the Workout Builder (public/builder/plan.js): each workout fills the time,
-// every clip is on disk, and the weeks go 1-4 at a level, then up a level, ending after expert week 4.
+// Every answer combination through the Workout Builder (public/builder/plan.js): 4 weeks, every day fits the time,
+// no drill twice in a day, no week repeated, all 15 course drills used, and every clip is on disk.
 const fs = require("fs"), path = require("path");
-const { QUESTIONS, LEVELS, WEEKS, buildPlan } = require("./public/builder/plan.js");
+const { QUESTIONS, DRILLS, WEEKS, buildPlan } = require("./public/builder/plan.js");
 const clips = new Set(fs.readdirSync(path.join(__dirname, "public/builder/clips")));
 const opts = (id) => QUESTIONS.find((q) => q.id === id).options.map((o) => o.v);
 const assert = (ok, msg, a) => { if (!ok) { console.error("FAIL:", msg, JSON.stringify(a)); process.exit(1); } };
 
 let n = 0;
-for (const level of opts("level")) for (const minutes of opts("minutes")) {
-  const total = (LEVELS.length - LEVELS.indexOf(level)) * WEEKS;
-  for (let week = 0; week < total + 2; week++) { // +2: past the end stays on the last week
-    const a = { level, minutes, week }, p = buildPlan(a), d = Math.min(week, total - 1);
-    assert(p.level === LEVELS[LEVELS.indexOf(level) + Math.floor(d / WEEKS)] && p.week === d % WEEKS + 1, "level/week", a);
-    assert(p.last === (d === total - 1) && (p.next !== null) === (p.week === WEEKS && !p.last), "last/next", a);
-    assert(p.drills.reduce((t, x) => t + parseFloat(x.rx), 0) === minutes, "fills the time", a);
-    for (const x of p.drills) assert(Number.isInteger(parseFloat(x.rx)) && clips.has(`${x.clip}.mp4`) && clips.has(`${x.clip}.jpg`), `drill ${x.name}`, a);
-    n++;
+for (const age of opts("age")) for (const level of opts("level")) for (const minutes of opts("minutes")) for (const days of opts("days")) {
+  const a = { age, level, minutes, days }, p = buildPlan(a), used = new Set(), weeks = new Set();
+  assert(p.weeks.length === WEEKS && p.perDay >= 1, "4 weeks, at least one drill a day", a);
+  for (const w of p.weeks) {
+    assert(w.days.length === days, "one workout per training day", a);
+    weeks.add(JSON.stringify(w.days.map((d) => d.drills.map((x) => x.name))));
+    for (const d of w.days) {
+      assert(d.drills.length === p.perDay && d.mins <= minutes, "fills the time without going over", a);
+      assert(new Set(d.drills.map((x) => x.name)).size === d.drills.length, "no drill twice in a day", a);
+      for (const x of d.drills) { used.add(x.name); assert(clips.has(`${x.clip}.mp4`), `clip ${x.clip}`, a); }
+    }
   }
+  assert(weeks.size === WEEKS, "no week repeated", a);
+  assert(used.size === DRILLS.length, "all 15 drills used", a);
+  n++;
 }
-assert(buildPlan({ level: "beginner", minutes: 20 }).week === 1, "no week = week 1");
-console.log(`ok: ${n} answer/week combinations`);
+assert(JSON.stringify(buildPlan({})) === JSON.stringify(buildPlan({ age: "14-17", level: "intermediate", minutes: 20, days: 3 })), "defaults");
+console.log(`ok: ${n} answer combinations`);

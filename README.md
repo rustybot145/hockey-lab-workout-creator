@@ -1,33 +1,32 @@
 # Hockey Lab: Puck Control Academy site
 
-Wyatt Beck's Hockey Lab ([@whockeylab](https://www.instagram.com/whockeylab/)), built by Truepoint Digital. `/` redirects to the sales page.
+Wyatt Beck's Hockey Lab ([@whockeylab](https://www.instagram.com/whockeylab/)), built by Truepoint Digital. www.puckcontrolacademy.com; `/` redirects to the sales page.
 
 | Path | What |
 |---|---|
-| `/academy` | Landing page, now a **waitlist**: offer → VSL → email sign-up → value stack → info → FAQ → sign-up (Knewave + Barlow, Wyatt blue) |
-| `/lab` | Free Lab Session; its last screen has the same waitlist sign-up |
-| `/api/waitlist` | Saves the email in Resend (contact property `pca_waitlist` = academy/lab, plus `RESEND_SEGMENT_ID` if set) and sends Wyatt's welcome email to new signups. Env: `RESEND_API_KEY`, `RESEND_FROM`, optional `RESEND_SEGMENT_ID` |
-| `/builder` | **AI Workout Builder**, embedded in Whop as a private app on the Academy (same lab green as the sales page) |
+| `/lab` | The free confidence test (5 questions → result, fix, drill → offer). `launch/lab-open.html` + `lab/quiz.js` |
+| `/academy` | Sales page: VSL → $48 Whop checkout (`plan_PNlGI8SbMx54v`, Academy + Warm-up, first 30). `launch/academy-open.html` |
+| `/early` | Same offer for the waitlist (linked from the launch email, `noindex`) |
+| `/builder`, `/warmup` | Academy tools, framed inside Whop (`*.whop.com` only) |
+| `/terms`, `/privacy` | Terms of Use and Privacy Policy |
+| `/api/lead` | The test's email form: Resend contact + result email. Needs `consent: true`; 5/hour per network, 3/hour per email |
+| `/api/t`, `/api/events` | First-party funnel events (Upstash Redis, one list per UTC day, 400 days) and the read API for the Analytics app (`ANALYTICS_SECRET`) |
+| `/api/spots`, `/api/unsubscribe` | Spots left on the Whop plan; one-click unsubscribe (signed with `FUNNEL_SECRET`) |
 
-## AI Workout Builder
-Questions (level, age, where you train, focus, days, session length, optional 30-second touch test) → a 6-week plan in three 2-week phases: an At-home stickhandling / Gym switch, week tabs, session cards, Wyatt's demo clips, a calendar export and saved answers.
+`/academy` and `/lab` are served by `api/launch.js` (no-store) so changes go live at once.
 
-- **Stickhandling**: every drill, amount and cue is read off the captions of 9 of Wyatt's reels, and every clip in `builder/clips/` is cut from that reel (`plan.js` links each workout's post). Amounts scale to 15/20/30-minute sessions.
-- **Gym**: standard hockey strength work written for the tool (not from Wyatt's videos), with lighter versions for 13-15 and bodyweight only for 12 and under. Wyatt needs to approve it.
-- Rule-based: the same answers give the same plan. No model, no network, no accounts.
-- `/builder` may be framed by `*.whop.com` only; everything else is `frame-ancestors 'none'`.
+## Tracking
+- `/t.js` on `/lab`, `/academy`, `/early`: views, test steps and answers, video progress, checkout clicks, scroll, exit. No IP, email only hashed.
+  Needs the Upstash store (Vercel Marketplace, `KV_REST_API_URL` / `KV_REST_API_TOKEN`); without it events only go to the function log.
+- `/whop-pixel.js` (Whop company `biz_1q5mDCYm5uTfvo`): `page`, `view_content`, `lead`, `initiate_checkout`. CSP allows `https://t.whop.tw`.
+
+## Accessibility
+WCAG 2.2 AA (axe-core clean on every page and test screen). White text sits on `--lab-fill` (#3172e4, 4.5:1), blue text stays `--lab`.
+The VSL has English captions (`academy/media/promo.en.vtt`), off by default; browsers with captions turned on in system settings show them.
 
 ```
-npm test                 # every answer combination through builder/plan.js (8,640)
-python3 serve.py 4310    # local preview: /academy/ and /builder.html (byte ranges for video)
-node test-waitlist.js     # the waitlist API against a fake Resend (also run by npm test)
+npm test                 # API checks (fake Resend/Upstash) + every Workout Builder answer combination
+PORT=4381 python3 preview.py   # local preview: /lab, /academy, /early.html, /builder.html
 ```
 
-## Waitlist mode (now)
-- No price anywhere on `/academy`, `/lab` or the welcome email: the price isn't revealed yet. The value stack lists what's inside plus the waitlist bonus (Wyatt's Warm-up Routine, free when they buy at launch).
-- The VSL is the waitlist cut: `academy/media/promo-waitlist.mp4?v=1` + `promo-waitlist-poster.jpg?v=1`. **The buy-page VSL `promo.mp4?v=3` + `promo-poster.jpg?v=2` is kept untouched**: switch the `<video>` in `academy/index.html` back to it when the buy page returns (along with the Whop checkout buttons, `plan_yQmjWHWCYmrJB`, and the value-stack prices from git history).
-
-## Before launch
-- Whop checkout link on every `.cta` / `.sticky` in `academy/index.html` (now `#`), Wyatt's VSL in the empty `.frame`.
-- Paste `https://hockey-lab-workout-creator.vercel.app/builder` into the AI Workout Builder app in Whop (dashboard only).
-- Wyatt approves the copy, the gym workouts and the "AI" name (§4).
+`api/_funnel.js` holds the lead/buyer email sequence drafts (not sent yet: the daily job and Wyatt's OK on the copy are still to come).

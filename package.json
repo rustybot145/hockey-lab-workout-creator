@@ -1,1 +1,1 @@
-{ "name": "hockey-lab", "private": true, "scripts": { "test": "node test-waitlist.js && node test.js" } }
+{ "name": "hockey-lab", "private": true, "scripts": { "test": "node test-api.js && node test.js" } }

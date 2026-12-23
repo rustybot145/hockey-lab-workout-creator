@@ -7,18 +7,19 @@
 <title>Figure out exactly why you lack confidence in game · Hockey Lab</title>
 <meta name="description" content="Find out what's holding you back in games in just 60 seconds. An interactive test from Wyatt at Hockey Lab.">
 <link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/lab/lab.css?v=7">
-<link rel="stylesheet" href="/lab/quiz.css?v=24">
+<link rel="stylesheet" href="/lab/lab.css?v=8">
+<link rel="stylesheet" href="/lab/quiz.css?v=25">
 </head>
 <body>
 <main>
 <header class="bar"><img src="/logo-300.webp" alt="Hockey Lab" width="56" height="47"><span id="bar-label">Confidence test</span></header>
+<h1 class="sr">Hockey Lab confidence test</h1>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
 <!-- 0. hook -->
 <section id="intro" class="screen center">
 <p class="eyebrow">Free · 1 minute</p>
-<h1 class="long">Figure out exactly why you <em>lack confidence in game</em></h1>
+<h2 class="long">Figure out exactly why you <em>lack confidence in game</em></h2>
 <p class="lede">Answer 5 quick questions. Get your exact problem, how to fix it, and a drill to do today.</p>
 <button class="go" id="start">Start →</button>
 <p class="meta">5 questions · 1 minute · no stick needed</p>
@@ -40,7 +41,7 @@
 <label class="sr" for="email">Email</label>
 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email (or a parent's)" required>
 <input class="hp" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="check"><input type="checkbox" id="consent"> <span>I'm 13 or older (or I'm a parent). I agree to get emails from Hockey Lab. I can unsubscribe any time.</span></label>
+<label class="check"><input type="checkbox" id="consent"> <span>I'm 13 or older (or I'm a parent). I agree to get emails from Hockey Lab. I can unsubscribe any time. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></span></label>
 <button class="go" type="submit">Show my result →</button>
 <p class="msg" id="save-msg" role="status" hidden></p>
 </form>
@@ -100,5 +101,6 @@
 </section>
 </main>
 <script src="/t.js?v=1"></script>
-<script src="/lab/quiz.js?v=23" defer></script>
+<script src="/whop-pixel.js?v=1"></script>
+<script src="/lab/quiz.js?v=24" defer></script>
 </body></html>

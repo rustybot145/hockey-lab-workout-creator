@@ -1,4 +1,4 @@
-// POST /api/lead {email, result, hp_field}: the free eyes-up test's "send my result" form.
+// POST /api/lead {email, result, consent, hp_field}: the free eyes-up test's "send my result" form.
 // Saves the contact in Resend as a funnel lead, adds it to the free-test segment (the subscribe list) and sends
 // email L0, their result, right away. FUNNEL_SEND only gates the later daily emails (api/funnel.js), not this one.
 // Env: RESEND_API_KEY, RESEND_FROM, FUNNEL_SECRET (signs unsubscribe links), RESEND_LEAD_SEGMENT_ID (the list).
@@ -15,7 +15,13 @@ module.exports = async (req, res) => {
   if (body.hp_field) return res.status(200).json({ ok: true });
   const email = String(body.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) return res.status(400).json({ error: "invalid_email" });
+  if (body.consent !== true) return res.status(400).json({ error: "no_consent" }); // the "13 or older / parent, emails OK" box
   const result = Object.hasOwn(F.RESULT, body.result) ? body.result : "eyes";
+  // 5 sign-ups an hour per network and 3 per email, so the form can't be used to spam inboxes (needs the store)
+  const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  try {
+    if (!(await S.allow("lead-ip:" + ip, 5, 3600)) || !(await S.allow("lead-email:" + email, 3, 3600))) return res.status(429).json({ error: "slow_down" });
+  } catch (e) { console.error("lead-limit", String(e.message).slice(0, 200)); } // a store outage never blocks a real sign-up
   const key = process.env.RESEND_API_KEY, segment = process.env.RESEND_LEAD_SEGMENT_ID;
   if (!key) return res.status(503).json({ error: "not_configured" });
 
@@ -47,7 +53,7 @@ module.exports = async (req, res) => {
     try {
       const vid = typeof body.vid === "string" ? body.vid.slice(0, 64) : "";
       if (vid) await S.push({ ts: Date.now(), e: "lead", vid, p: { result, email_hash: crypto.createHash("sha256").update(email).digest("hex").slice(0, 32) },
-        first: typeof body.first === "object" && body.first ? body.first : {}, last: typeof body.last === "object" && body.last ? body.last : {} });
+        first: S.obj(body.first), last: S.obj(body.last) });
     } catch (e) { console.error("lead-track", String(e.message).slice(0, 200)); }
     return res.status(200).json({ ok: true });
   } catch (e) {

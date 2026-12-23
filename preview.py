@@ -7,7 +7,6 @@ class Preview(SimpleHTTPRequestHandler):
  def translate_path(self,path):
   page=urlsplit(path).path.strip('/')
   if page in ('lab','academy'):return str(root/'launch'/(page+'-open.html'))
-  if page=='welcome':return str(root/'public'/'welcome.html')
   return super().translate_path(path)
  def do_GET(self):
   # local stand-in for /api/spots: the real Whop stock, read with the Keychain key (never printed)

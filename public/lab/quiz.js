@@ -177,7 +177,7 @@ el("save-form").addEventListener("submit", async (e) => {
   button.disabled = true; msg.textContent = "Saving…";
   try {
     const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, result: key, home: picks[4], hp_field: form.hp_field.value, ...(window.hlVisitor ? window.hlVisitor() : {}) }) });
+      body: JSON.stringify({ email, result: key, home: picks[4], consent: true, hp_field: form.hp_field.value, ...(window.hlVisitor ? window.hlVisitor() : {}) }) });
     if (!res.ok) throw new Error(res.status);
     track("email", { saved: true });
     show("result");

@@ -14,6 +14,7 @@
   --lab-hi: #5a95f5;
   --lab-dk: #2457b8;
   --tan: #dcc49a;     /* third color: light sand, used sparingly (labels, struck prices, sign-off) */
+  --lab-fill: #3172e4; /* the blue behind white text: 5% darker so white passes 4.5:1 (WCAG AA) */
   --on-lab: #fff;      /* text on blue: white reads better than black on this blue */
   --display: "Knewave", "Arial Black", sans-serif;
   --body: "Barlow", system-ui, sans-serif;
@@ -35,7 +36,7 @@ body {
 /* one texture: fine grain, painted into the page background (a fixed overlay would re-blend the whole screen while scrolling) */
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-::selection { background: var(--lab); color: var(--on-lab); }
+::selection { background: var(--lab-fill); color: var(--on-lab); }
 :focus-visible { outline: 2px solid var(--lab); outline-offset: 3px; border-radius: 4px; }
 /* screen-reader-only text (accessibility; nothing visible) */
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -94,7 +95,7 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .frame video::-webkit-media-controls-start-playback-button { display: none !important; }
 .sound { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
-  border: 0; border-radius: 10px; background: var(--lab); color: var(--on-lab); font: 600 .95rem/1 var(--label); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  border: 0; border-radius: 10px; background: var(--lab-fill); color: var(--on-lab); font: 600 .95rem/1 var(--label); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
   box-shadow: 0 2px 0 var(--lab-dk), 0 12px 30px -10px rgba(0, 0, 0, .7); transition: background .2s, transform .25s var(--ease); }
 .sound:hover { background: var(--lab-hi); }
 .sound:active { transform: translateY(1px); }
@@ -116,7 +117,7 @@ h3 { font: 600 1.12rem/1.3 var(--body); }
 .dms-sub, .offer .sub { text-wrap: pretty; }
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 60px; padding: 14px 22px;
-  background: var(--lab); color: var(--on-lab); border-radius: 12px; text-decoration: none;
+  background: var(--lab-fill); color: var(--on-lab); border-radius: 12px; text-decoration: none;
   font: 400 1.35rem/1 var(--display); text-transform: uppercase; letter-spacing: .01em;
   box-shadow: 0 2px 0 var(--lab-dk), 0 16px 40px -14px rgba(52, 120, 240, .55);
   transition: transform .25s var(--ease), background .2s, box-shadow .25s var(--ease);
@@ -351,7 +352,7 @@ footer p { font: 600 .9rem/1.5 var(--label); letter-spacing: .06em; text-transfo
 .sticky {
   position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40;
   display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px;
-  background: var(--lab); color: var(--on-lab); border-radius: 12px; text-decoration: none;
+  background: var(--lab-fill); color: var(--on-lab); border-radius: 12px; text-decoration: none;
   font: 400 1.2rem/1 var(--display); text-transform: uppercase;
   box-shadow: 0 2px 0 var(--lab-dk), 0 14px 34px rgba(0, 0, 0, .55);
   transform: translateY(140%); opacity: 0; transition: transform .45s var(--ease), opacity .3s;

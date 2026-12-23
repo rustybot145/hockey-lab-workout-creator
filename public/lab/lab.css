@@ -6,7 +6,7 @@
 /* same colors and type as the Academy page (/academy/styles.css) */
 :root {
   --bg: #0b0c0c; --bg-2: #141615; --ink: #eef2ec; --mute: #bcae96; --line: rgba(238, 242, 236, .12);
-  --lab: #3478f0; --lab-hi: #5a95f5; --tan: #dcc49a;
+  --lab: #3478f0; --lab-fill: #3172e4; --lab-hi: #5a95f5; --tan: #dcc49a;
   --display: "Knewave", "Arial Black", sans-serif; --body: "Barlow", system-ui, sans-serif; --label: "Barlow Condensed", "Barlow", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,129 +24,27 @@ h1, h2 { font-family: var(--display); font-weight: 400; text-transform: uppercas
 h1 em, h2 em { font-style: normal; color: var(--lab); }
 h2 { font-size: clamp(1.9rem, 8vw, 2.8rem); }
 .eyebrow { font: 600 .9rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--tan); margin-bottom: 12px; }
-.mark { width: 92px; height: auto; margin-bottom: 22px; }
 
 /* buttons */
-.nav { display: flex; gap: 10px; margin-top: 22px; }
 button, .cta { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .go, .ghost { min-height: 52px; padding: 12px 20px; border-radius: 12px; font: 600 1.05rem var(--body); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
-.go { flex: 1; background: var(--lab); color: #fff; border: 0; font: 400 1.2rem/1 var(--display); text-transform: uppercase; }
+.go { flex: 1; background: var(--lab-fill); color: #fff; border: 0; font: 400 1.2rem/1 var(--display); text-transform: uppercase; }
 .go:hover { background: var(--lab-hi); }
 .ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
 .ghost:hover { border-color: var(--lab); }
-.go:active, .ghost:active, .levels button:active, .cta:active { transform: scale(.98); }
+.go:active, .ghost:active, .cta:active { transform: scale(.98); }
 
-/* 1. pick */
-.pick h1 { font-size: clamp(1.6rem, 7.6vw, 3rem); }
-.pick h1 em { display: block; font-size: 1.45em; line-height: .95; margin-top: .08em; rotate: -3deg; }
 .lede { color: var(--mute); margin: 16px 0 26px; }
-.levels { display: grid; gap: 12px; }
-.levels button {
-  display: grid; gap: 2px; text-align: left; padding: 16px 20px; min-height: 64px;
-  font: inherit; color: var(--ink); background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; cursor: pointer;
-  transition: border-color .2s, background .2s, transform .2s;
-}
-.levels b { font: 400 1.35rem/1.1 var(--display); text-transform: uppercase; }
-.levels span { color: var(--mute); font-size: .95rem; }
-.levels button:hover { border-color: var(--lab); background: #17203a; }
 
-/* 2. drill: one per screen */
-.drill .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.drill .top .eyebrow { margin: 0; }
-.dots { display: flex; gap: 6px; }
-.dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); transition: background .3s; }
-.dots i.on { background: var(--lab); }
-.drill video {
-  height: min(52svh, (100vw - 40px) * 1.25, 600px); width: auto; aspect-ratio: 4 / 5; margin-inline: auto;
-  object-fit: cover; background: #000; border-radius: 16px;
-}
-.drill h2 { margin-top: 18px; font-size: clamp(1.7rem, 7.4vw, 2.5rem); }
-.dose { display: inline-block; align-self: flex-start; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(52, 120, 240, .16); border: 1px solid rgba(52, 120, 240, .45); font-weight: 600; font-size: .98rem; }
-.cue { color: var(--ink); margin-top: 10px; }
-
-/* 3. done */
-.finisher { padding: 16px 20px; border-left: 3px solid var(--lab); background: var(--bg-2); border-radius: 4px 12px 12px 4px; }
-.finisher b { color: var(--tan); font-weight: 600; }
-.next { margin-top: 18px; padding: 26px 22px; border-radius: 20px; background: linear-gradient(160deg, #17203a, var(--bg-2) 70%); border: 1px solid rgba(52, 120, 240, .35); }
-.next h2 { margin-bottom: 12px; }
-.next p { color: var(--mute); }
+/* the big link button on the last screen */
 .cta {
   display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; min-height: 56px; padding: 14px 22px;
-  background: var(--lab); color: #fff; text-decoration: none; border-radius: 12px; font: 400 1.25rem/1 var(--display); text-transform: uppercase;
+  background: var(--lab-fill); color: #fff; text-decoration: none; border-radius: 12px; font: 400 1.25rem/1 var(--display); text-transform: uppercase;
   transition: background .2s, transform .2s;
 }
 .cta span { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .4); }
 .cta:hover { background: var(--lab-hi); }
-.next .fine { font-size: .85rem; margin-top: 10px; text-align: center; }
-.next .bonus { font-size: .92rem; line-height: 1.4; text-wrap: balance; }
-html.is-joined .next .bonus { display: none; }
-.bonus b { display: inline-block; margin-right: 6px; padding: 2px 7px; border-radius: 6px; background: rgba(52, 120, 240, .2); color: var(--lab-hi);
-  font: 600 .78rem/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; vertical-align: 1px; }
-/* waitlist sign-up (/academy/waitlist.js): same field + button as /academy */
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.join { display: grid; gap: 10px; margin-top: 20px; }
-.join .cta { margin-top: 0; width: 100%; justify-content: center; border: 0; cursor: pointer; }
-.join .cta:disabled { cursor: progress; opacity: .75; }
-.join-email {
-  width: 100%; min-height: 56px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(238, 242, 236, .22);
-  background: var(--bg); color: var(--ink); font: 400 1.08rem/1.2 var(--body); transition: border-color .2s, box-shadow .2s;
-}
-.join-email::placeholder { color: #8f8a80; }
-.join-email:focus { outline: none; border-color: var(--lab); box-shadow: 0 0 0 3px rgba(52, 120, 240, .35); }
-.join-email[aria-invalid="true"] { border-color: #ff8a7a; }
-.next .join-msg { color: #ff8a7a; font-size: .98rem; line-height: 1.4; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.joined { margin-top: 20px; padding: 16px 18px; border-radius: 12px; background: rgba(52, 120, 240, .14); border: 1px solid rgba(52, 120, 240, .5); }
-.joined:focus { outline: none; }
-.next .joined-title { font: 400 1.4rem/1.1 var(--display); text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
-.joined a { color: var(--lab-hi); text-underline-offset: 3px; }
-.done .nav .ghost { flex: 1; }
-.safe { color: var(--mute); font-size: .85rem; margin-top: 14px; }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .pick h1 em { rotate: 0deg; } }
-/* short phones (SE size): smaller clip so the whole drill screen fits without scrolling */
-@media (max-height: 720px) {
-  .drill video { height: min(40svh, (100vw - 40px) * 1.25); }
-  .drill h2 { margin-top: 12px; }
-  .drill .nav { margin-top: 16px; }
-  .mark { width: 72px; margin-bottom: 14px; }
-  .levels { gap: 8px; }
-  .next { margin-top: 12px; padding: 20px 18px; }
-  .finisher { padding: 12px 16px; }
-  .done .nav { margin-top: 14px; }
-  .join, .joined { margin-top: 14px; }
-  .join-email { min-height: 50px; }
-  .next .bonus { font-size: .84rem; margin-top: 8px; }
-  .next h2 { margin-bottom: 8px; }
-  .next > p:not(.eyebrow):not(.bonus) { font-size: 1rem; line-height: 1.45; }
-}
-
-/* phones: the drill screen is one fixed-height app screen. Clip runs edge to edge, buttons sit at the bottom under the thumb.
-   On short phones the clip shrinks (whole frame, narrower) so nothing ever scrolls. */
-@media (max-width: 600px) {
-  .drill { height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 0; justify-content: flex-start; }
-  .drill video { width: calc(100% + 40px); max-width: none; height: calc(100vw * 1.25); flex: 0 1 auto; min-height: 0; aspect-ratio: auto; margin-inline: -20px; border-radius: 0; object-fit: contain; background: none; }
-  .drill h2 { margin-top: 16px; }
-  .drill .nav { margin-top: auto; padding-top: 16px; }
-  .drill .nav .ghost { flex: 0 0 96px; }
-}
-.labclock{display:flex;align-items:center;gap:18px;margin-top:10px}
-.labclock strong{font:600 2.7rem/1 var(--label);font-variant-numeric:tabular-nums}
-.labclock div{flex:1;color:var(--tan)}
-.labclock progress{display:block;width:100%;height:10px;accent-color:var(--lab)}
-.drill .nav button{padding:10px 12px;font-size:1rem;min-height:48px}
-.drill .nav .ghost[data-prev]{flex:0 0 auto}
-.drill video{max-height:42svh}
-.drill .cue{margin-top:6px;font-size:1rem}
-[data-save] button{color:var(--ink);font:600 1rem var(--body);padding:12px}
-[data-save] [aria-pressed=true]{border-color:var(--lab);background:#142241}
-[data-resume],.done .finisher{margin-top:14px}
-.done .finisher a{color:var(--tan)}
-.pick .levels button{flex-wrap:wrap}
-@media(max-width:600px){.drill video{min-height:135px}.drill h2{font-size:1.5rem}.drill .nav{padding-top:10px}.drill .dose{margin-top:6px}}
-.drill{position:relative}
-[data-number]{position:absolute;top:48px;left:50%;transform:translateX(-50%);z-index:1;background:#1957ca;color:white;font:600 clamp(64px,11svh,108px)/1 var(--label);padding:6px 28px 10px;border-radius:14px;box-shadow:0 4px 22px #0008}
-[data-number][hidden]{display:none}
-.drill .top{flex-shrink:0}
-.drill .nav{flex-shrink:0}
-[data-keep]{border:1px solid #46546b;border-radius:16px;padding:6px 12px;background:#101a2b;color:#a5c9ff;font:600 .95rem var(--body);cursor:pointer}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

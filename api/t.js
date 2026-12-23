@@ -1,12 +1,6 @@
 // POST /api/t: one funnel event from public/t.js. Adds server-side context (time, country, device), never the IP.
 const S = require("./_store");
-const clean = (v, n = 120) => (typeof v === "string" ? v.slice(0, n) : typeof v === "number" || typeof v === "boolean" ? v : undefined);
-const obj = (o, depth = 0) => {
-  if (!o || typeof o !== "object" || depth > 1) return {};
-  const out = {}; let n = 0;
-  for (const [k, v] of Object.entries(o)) { if (n++ > 20) break; out[String(k).slice(0, 30)] = v && typeof v === "object" ? obj(v, depth + 1) : clean(v); }
-  return out;
-};
+const { clean, obj } = S;
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).end();
   try { const o = req.headers.origin; if (o && new URL(o).host !== req.headers.host) return res.status(403).end(); } catch { return res.status(403).end(); }

@@ -6,7 +6,7 @@ const hash = (e) => crypto.createHash("sha256").update(String(e).trim().toLowerC
 const PLANS = { plan_PNlGI8SbMx54v: "academy_first30", plan_yQmjWHWCYmrJB: "academy", plan_gJEOLP832mYuk: "coaching" };
 module.exports = async (req, res) => {
   const secret = process.env.ANALYTICS_SECRET;
-  if (!secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: "unauthorized" });
+  if (!secret || !S.same(req.headers.authorization || "", `Bearer ${secret}`)) return res.status(401).json({ error: "unauthorized" });
   const url = new URL(req.url, "http://x"), today = new Date().toISOString().slice(0, 10);
   const from = url.searchParams.get("from") || today, to = url.searchParams.get("to") || from;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) return res.status(400).json({ error: "dates" });
