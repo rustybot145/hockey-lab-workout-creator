@@ -138,6 +138,10 @@ function question() {
 }
 
 // Highest total wins; a tie goes to the answer to question 1 (the moment they picture most clearly).
+// /free is the same quiz for people already on Wyatt's email list: no email step, straight to the result.
+// (vercel.json rewrites /free to this page; ?noemail does the same for local preview.)
+const NO_EMAIL = location.pathname.replace(/\/$/, "") === "/free" || new URLSearchParams(location.search).has("noemail");
+
 function score() {
   const t = { rush: 0, eyes: 0, freeze: 0, speed: 0 };
   picks.forEach((p, i) => { for (const [k, v] of Object.entries(QUESTIONS[i].a[p][1])) t[k] += v; });
@@ -145,8 +149,8 @@ function score() {
   key = Object.keys(t).reduce((best, k) => (t[k] > t[best] || (t[k] === t[best] && k === first) ? k : best), first);
   try { localStorage.setItem("pca_quiz", JSON.stringify({ key, picks, at: Date.now() })); } catch {}
   fill();
-  track("result", { result: key, picks: picks.join("") });
-  show("save");
+  track("result", { result: key, picks: picks.join(""), version: NO_EMAIL ? "free" : "lab" });
+  show(NO_EMAIL ? "result" : "save");
 }
 
 function fill() {

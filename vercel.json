@@ -108,6 +108,10 @@
     {
       "source": "/lab",
       "destination": "/api/launch?page=lab"
+    },
+    {
+      "source": "/free",
+      "destination": "/api/launch?page=lab"
     }
   ]
 }

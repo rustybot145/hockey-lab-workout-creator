@@ -7,7 +7,7 @@
   const track = (...args) => { try { whop.track(...args); } catch {} };
   whop.setScope("biz_1q5mDCYm5uTfvo");
   track("page");
-  if (location.pathname !== "/lab") track("view_content", DEAL);
+  if (!["/lab", "/free"].includes(location.pathname)) track("view_content", DEAL);
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[href^="https://whop.com/checkout/"]');
     if (a) track("initiate_checkout", { ...DEAL, variant_id: (a.href.match(/plan_[A-Za-z0-9]+/) || [PLAN])[0] });
