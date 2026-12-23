@@ -4,6 +4,7 @@
 // (the price shows there, never in the test). The same result + drill also goes out by email (api/_funnel.js).
 // The 4 results are coaching recommendations from the answers, not scores. ALL COPY IS IN WYATT'S NAME (needs his OK).
 const el = (id) => document.getElementById(id);
+const track = (name, props) => { try { window.hlTrack && window.hlTrack(name, props); } catch {} };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const QUESTIONS = [
@@ -120,6 +121,7 @@ function show(name) {
   if (prev && prev !== next && OUT_MS) { prev.classList.add("leave"); swapT = setTimeout(swap, OUT_MS); }
   else swap();
   current = name;
+  track("step", { name: name === "quiz" ? "q" + (qi + 1) : name, ...(key && name !== "quiz" && name !== "intro" ? { result: key } : {}) });
 }
 
 function question() {
@@ -128,7 +130,7 @@ function question() {
   el("q-answers").replaceChildren(...Q.a.map(([text], i) => {
     const b = document.createElement("button");
     b.className = "ghost" + (picks[qi] === i ? " picked" : ""); b.textContent = text; b.style.setProperty("--j", i);
-    b.onclick = () => { picks[qi] = i; if (qi < 4) { qi++; question(); } else score(); };
+    b.onclick = () => { picks[qi] = i; track("answer", { q: qi + 1, a: i, text: text.slice(0, 40) }); if (qi < 4) { qi++; question(); } else score(); };
     return b;
   }));
   el("q-back").hidden = qi === 0;
@@ -143,6 +145,7 @@ function score() {
   key = Object.keys(t).reduce((best, k) => (t[k] > t[best] || (t[k] === t[best] && k === first) ? k : best), first);
   try { localStorage.setItem("pca_quiz", JSON.stringify({ key, picks, at: Date.now() })); } catch {}
   fill();
+  track("result", { result: key, picks: picks.join("") });
   show("save");
 }
 
@@ -174,8 +177,9 @@ el("save-form").addEventListener("submit", async (e) => {
   button.disabled = true; msg.textContent = "Saving…";
   try {
     const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, result: key, home: picks[4], hp_field: form.hp_field.value }) });
+      body: JSON.stringify({ email, result: key, home: picks[4], hp_field: form.hp_field.value, ...(window.hlVisitor ? window.hlVisitor() : {}) }) });
     if (!res.ok) throw new Error(res.status);
+    track("email", { saved: true });
     show("result");
   } catch {
     button.disabled = false; msg.textContent = "That didn't go through. Try again, or skip for now.";
@@ -184,6 +188,6 @@ el("save-form").addEventListener("submit", async (e) => {
 
 el("start").onclick = () => { qi = 0; question(); };
 el("q-back").onclick = () => { if (qi > 0) { qi--; question(); } };
-el("skip").onclick = () => show("result");
+el("skip").onclick = () => { track("email", { saved: false, skipped: true }); show("result"); };
 for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => show(b.dataset.go);
 show("intro");

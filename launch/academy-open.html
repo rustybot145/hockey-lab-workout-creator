@@ -13,6 +13,7 @@
 <link rel="preload" href="/academy/fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/academy/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/academy/styles.css">
+<link rel="stylesheet" href="/academy/first30.css?v=1">
 </head>
 <body>
 
@@ -42,11 +43,21 @@
 
   <!-- 3. Buy -->
   <section class="buy wrap rise" id="buy">
-    <!-- [PLACEHOLDER: Whop checkout link] on every .cta and .sticky -->
-    <a class="cta" href="https://whop.com/checkout/plan_yQmjWHWCYmrJB">Get the Academy <span>$48</span></a>
+    <!-- checkout: plan_PNlGI8SbMx54v = Academy + Warm-up Routine, Whop stock capped for the first 30 -->
+    <a class="cta" href="https://whop.com/checkout/plan_PNlGI8SbMx54v">Get the Academy <span>$48</span></a>
   </section>
   </div>
+  <p class="spots wrap" data-spots><span class="dot" aria-hidden="true"></span><b>Only 30 spots</b> in this first group<span data-left></span></p>
   <p class="micro buy-micro wrap">One payment · Keep it forever · Train any time · All sales are final</p>
+
+  <!-- the bonus for the first 30 (advertise it; never show the exercises before purchase) -->
+  <section class="bonus wrap" aria-labelledby="bonus-h">
+    <span class="tag">Free bonus · first 30 only</span>
+    <h2 id="bonus-h">Wyatt's <em>Warm-up Routine</em></h2>
+    <p>The exact warm-up Wyatt does before every workout and every game. Get loose, get your hands ready and step on the ice feeling good.</p>
+    <p class="bonus-free"><s>$20</s> <b>Free</b> when you join now</p>
+    <p class="bonus-note">When the 30 spots are gone, so is the bonus.</p>
+  </section>
 
   <!-- What you get: right under the buy button so it's the first thing after the scroll -->
   <section class="stack wrap" aria-labelledby="stack-h">
@@ -59,13 +70,14 @@
       <li><i aria-hidden="true"></i><div><b>Power And Movement</b><small>Move the puck with purpose and power</small></div><s><span class="sr">Usually </span>$20</s></li>
       <li><i aria-hidden="true"></i><div><b>Advanced Handling And Finesse</b><small>Creativity, deception and precision</small></div><s><span class="sr">Usually </span>$20</s></li>
       <li><i aria-hidden="true"></i><div><b>Workout Builder</b><small>Your week of at-home stickhandling and gym workouts</small></div><s><span class="sr">Usually </span>$20</s></li>
+      <li class="is-bonus"><i aria-hidden="true"></i><div><b>Bonus: Warm-up Routine</b><small>Free for the first 30 players only</small></div><s><span class="sr">Usually </span>$20</s></li>
     </ul>
-    <div class="sum"><span>Bought separately</span><s><span class="sr">Usually </span>$100</s></div>
+    <div class="sum"><span>Bought separately</span><s><span class="sr">Usually </span>$120</s></div>
     <div class="total">
-      <div><span>Your price</span><small>All 4 modules, 15 videos and the Workout Builder. Yours to keep.</small></div>
+      <div><span>Your price</span><small>All 4 modules, 15 videos, the Workout Builder and the free Warm-up Routine. Yours to keep.</small></div>
       <b>$48</b>
     </div>
-    <p class="math"><span>That's just <strong>$12 a module</strong></span><span>You save <strong>$52</strong></span><span>Less than <strong>one private lesson</strong></span></p>
+    <p class="math"><span>That's just <strong>$12 a module</strong></span><span>You save <strong>$72</strong></span><span>Less than <strong>one private lesson</strong></span></p>
   </section>
 
   <!-- Real messages, the actual screenshots (testimonials-src, cropped, avatars removed): about Wyatt's videos and training, not Academy purchases. Wording untouched, typos included.
@@ -149,6 +161,8 @@
       <details><summary>What gear do I need at home?</summary><p>Your stick, a few pucks, something to go around like a cone, and a smooth surface like a pad or tiles. Some drills use 2 or 5 pucks.</p></details>
       <details><summary>Are your videos sped up?</summary><p>Nope. Real speed. Start slow, get it clean, then add speed.</p></details>
       <details><summary>Where should I start?</summary><p>Watch the course tour, then open the Workout Builder inside the Academy. Answer a few questions and it plans your week: Wyatt's at-home stickhandling drills plus gym workouts.</p></details>
+      <details><summary>What is the free bonus?</summary><p>Wyatt's Warm-up Routine: the warm-up he does before every workout and game. It comes free with the Academy for the first 30 players who join.</p></details>
+      <details><summary>Can I ask Wyatt questions?</summary><p>Yes. You get the Hockey Lab Community chat inside the Academy, where you can ask Wyatt questions any time.</p></details>
       <details><summary>How do I get access?</summary><p>Right after checkout on Whop. One payment, and it's yours to keep. Watch on your phone and train any time.</p></details>
       <details><summary>Can I get a refund?</summary><p>All sales are final.</p></details>
     </div>
@@ -156,21 +170,25 @@
 
   <section class="final wrap">
     <h2>Put in the work. <em>See the results.</em></h2>
-    <a class="cta" href="https://whop.com/checkout/plan_yQmjWHWCYmrJB">Get the Academy <span>$48</span></a>
-    <p class="micro">Instant access on Whop · All sales are final</p>
+    <p class="final-urgency">This first group is capped at <b>30 players</b>. Join now and Wyatt's Warm-up Routine is yours free. When the spots are gone, this group closes.</p>
+    <p class="spots" data-spots><span class="dot" aria-hidden="true"></span><b>Only 30 spots</b><span data-left></span></p>
+    <a class="cta" href="https://whop.com/checkout/plan_PNlGI8SbMx54v">Get the Academy <span>$48</span></a>
+    <p class="micro">Instant access on Whop · Free Warm-up Routine · All sales are final</p>
   </section>
 
 </main>
 
-<a class="sticky" href="https://whop.com/checkout/plan_yQmjWHWCYmrJB" aria-hidden="true" tabindex="-1">Get the Academy <span>$48</span></a>
+<a class="sticky" href="https://whop.com/checkout/plan_PNlGI8SbMx54v" aria-hidden="true" tabindex="-1">Get the Academy <span>$48</span></a>
 
 <footer class="wrap">
   <img src="/logo-300.webp" width="92" height="77" alt="" loading="lazy">
   <p>© 2026 Wyatt Beck · Hockey Lab · All sales are final</p>
 </footer>
 
+<script src="/t.js?v=1"></script>
 <script src="/academy/inapp.js?v=1"></script>
 <script src="/academy/vsl.js?v=1"></script>
 <script src="/academy/app.js" defer></script>
+<script src="/academy/spots.js?v=1" defer></script>
 </body>
 </html>

@@ -3,6 +3,8 @@
 // email L0, their result, right away. FUNNEL_SEND only gates the later daily emails (api/funnel.js), not this one.
 // Env: RESEND_API_KEY, RESEND_FROM, FUNNEL_SECRET (signs unsubscribe links), RESEND_LEAD_SEGMENT_ID (the list).
 const F = require("./_funnel");
+const S = require("./_store");
+const crypto = require("node:crypto");
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 module.exports = async (req, res) => {
@@ -41,6 +43,12 @@ module.exports = async (req, res) => {
         body: { from: process.env.RESEND_FROM, to: [email], subject: m.subject, text: m.text, html: m.html, headers: m.headers } });
       if (!sent.ok) console.error("lead0", sent.status, (await sent.text()).slice(0, 200)); // never blocks the signup
     }
+    // tracking: tie this visitor to a hashed email, so a later Whop purchase can be traced back to its source
+    try {
+      const vid = typeof body.vid === "string" ? body.vid.slice(0, 64) : "";
+      if (vid) await S.push({ ts: Date.now(), e: "lead", vid, p: { result, email_hash: crypto.createHash("sha256").update(email).digest("hex").slice(0, 32) },
+        first: typeof body.first === "object" && body.first ? body.first : {}, last: typeof body.last === "object" && body.last ? body.last : {} });
+    } catch (e) { console.error("lead-track", String(e.message).slice(0, 200)); }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error("lead", String(e.message).slice(0, 300));
