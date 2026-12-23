@@ -87,7 +87,7 @@ function leadEmail(step, c) {
       `How to fix it: ${s.how}`,
       `Your drill for today: ${s.drillName}. ${s.drill.map((x, i) => `${i + 1}) ${x}`).join(" ")}`,
       `Every day after that: 1) ${s.steps[0]} 2) ${s.steps[1]}`,
-      `There are 2 ways to fix it. 1) Build your own plan and guess what to do each day. Guessing is how you got stuck. 2) Use my plan. It's the plan I train with myself, laid out day by day, and it starts you on ${r.module}, for your exact problem. The Workout Builder gives you a set plan for your skill level. You can ask me questions any time. It's a one-time fee, you keep it forever, and it costs less than 1 hour with a private coach. Join now and you also get my Warm-up Routine free. That bonus is only for the first 30 players.`,
+      `There are 2 ways to fix it. 1) Build your own plan and guess what to do each day. Guessing is how you got stuck. 2) Use my plan. It's the plan I train with myself, laid out day by day, and it starts you on ${r.module}, for your exact problem. The Workout Builder gives you a set plan for your skill level. You can ask me questions any time. It's a one-time fee, you keep it forever, and it costs less than 1 hour with a private coach. Join now and you also get my Warm-up Routine free. Only 30 players in total get the program in this first group, so now is the time to get in.`,
     ], cta: ["Show me the plan", SITE + "/academy"], alt: ["Watch the drill", reel] },
     { subject: "Why you play better in practice than games", lines: [
       `A lot of players told me they play better in practice than in games. Here's why.`,
